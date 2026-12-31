@@ -6,5 +6,5 @@
 - https://mouadwww.github.io/algerian-spy-game/
 - تشتغل على أندرويد وآيفون والحاسوب مباشرة من المتصفح، ويمكن تثبيتها على الشاشة الرئيسية واللعب بدون إنترنت بعد أول فتح.
 
-## تحميل تطبيق أندرويد (APK)
-- حمّل آخر نسخة من صفحة [Releases](https://github.com/mouadwww/algerian-spy-game/releases/latest).
+## تحميل تطبيق أندرويد (APK v1.0.1)
+- https://mouadwww.github.io/algerian-spy-game/downloads/algerian-spy-game.apk
