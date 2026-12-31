@@ -1,0 +1,4745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الجاسوس الجزائري — لعبة اللمة والذكاء</title>
+  <meta name="description" content="لعبة الجاسوس بالدارجة الجزائرية من 4 حتى 10 لاعبين مع اختيار عدد الجواسيس، 80 كلمة متنوعة من ويكيبيديا (مأكولات، تقاليد، أشياء يومية، وألعاب)، ومؤقت نقاش ذكي." />
+  <meta name="theme-color" content="#07060a" />
+  <meta name="background-color" content="#07060a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="الجاسوس الجزائري" />
+  <meta name="application-name" content="الجاسوس الجزائري" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <style>
+    /* ==========================================================
+       Reset & Base Typography
+       ========================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Tajawal", "Cairo", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      background: transparent;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--g-focus);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================
+       Scoped Palettes (Vibrant, Bright, High-Contrast, Light/Dark)
+       ========================================================== */
+    #app {
+      min-height: 100vh;
+      background-color: var(--g-bg);
+      background-image: var(--g-bg-sheen);
+      color: var(--g-fg);
+      transition: background-color 280ms ease, color 220ms ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 0. أحمر مسوّد × أسود × بنفسجي بارد (الافتراضي الجديد) */
+    #app[data-palette="crimson_noir"] {
+      --g-bg: #07060a;
+      --g-bg-sheen:
+        radial-gradient(880px 440px at 86% -10%, rgba(145, 18, 42, 0.36), transparent 62%),
+        radial-gradient(760px 420px at 10% 16%, rgba(124, 110, 232, 0.24), transparent 62%),
+        radial-gradient(560px 360px at 50% 100%, rgba(107, 15, 32, 0.22), transparent 65%);
+      --g-surface: #120f17;
+      --g-surface-soft: #18141f;
+      --g-surface-muted: #211b2a;
+      --g-border: rgba(169, 156, 255, 0.14);
+      --g-border-strong: rgba(169, 156, 255, 0.26);
+      --g-fg: #f4f1fb;
+      --g-muted: #aca3c4;
+      --g-placeholder: #786e91;
+      --g-primary: #a31632;
+      --g-primary-dark: #7a0f25;
+      --g-primary-fg: #ffffff;
+      --g-primary-soft: rgba(163, 22, 50, 0.2);
+      --g-accent: #9586f7;
+      --g-accent-soft: rgba(149, 134, 247, 0.18);
+      --g-danger: #e12d53;
+      --g-danger-dark: #9f1239;
+      --g-danger-soft: rgba(185, 28, 60, 0.24);
+      --g-success: #a599ff;
+      --g-success-soft: rgba(139, 124, 246, 0.2);
+      --g-focus: rgba(157, 143, 248, 0.65);
+      --g-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.38);
+      --g-shadow-sm: 0 8px 20px -8px rgba(0, 0, 0, 0.52);
+      --g-hero-bg: linear-gradient(135deg, #2b0a14 0%, #7d1128 46%, #45398c 118%);
+      --g-splash-bg: radial-gradient(920px 560px at 80% 10%, rgba(140, 18, 42, 0.48), transparent 60%),
+                     radial-gradient(820px 560px at 14% 86%, rgba(110, 96, 220, 0.36), transparent 62%),
+                     linear-gradient(160deg, #07060a 0%, #110c17 52%, #09070d 100%);
+      --g-splash-accent: #b8afff;
+    }
+
+    /* 1. الجزائر الباهية — Vibrant Emerald, Saffron Gold & Coral Rose */
+    #app[data-palette="emerald"][data-mode="light"] {
+      --g-bg: #f1f8f4;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 5% 18%, rgba(245, 158, 11, 0.12), transparent 60%);
+      --g-surface: #ffffff;
+      --g-surface-soft: #f6fbf8;
+      --g-surface-muted: #e6f3ec;
+      --g-border: rgba(16, 62, 43, 0.11);
+      --g-border-strong: rgba(16, 62, 43, 0.2);
+      --g-fg: #0f291e;
+      --g-muted: #4a6b5c;
+      --g-placeholder: #7a988b;
+      --g-primary: #059669;
+      --g-primary-dark: #047857;
+      --g-primary-fg: #ffffff;
+      --g-primary-soft: #dcf5e8;
+      --g-accent: #d97706;
+      --g-accent-soft: #fef3db;
+      --g-danger: #e11d48;
+      --g-danger-dark: #be123c;
+      --g-danger-soft: #ffe6ec;
+      --g-success: #059669;
+      --g-success-soft: #dcf5e8;
+      --g-focus: rgba(5, 150, 105, 0.55);
+      --g-shadow: 0 10px 28px -12px rgba(6, 78, 59, 0.16), 0 2px 6px rgba(6, 78, 59, 0.05);
+      --g-shadow-sm: 0 4px 14px -6px rgba(6, 78, 59, 0.12);
+      --g-hero-bg: linear-gradient(145deg, #059669 0%, #0d9488 52%, #d97706 118%);
+      --g-splash-bg: linear-gradient(155deg, #047857 0%, #0f766e 48%, #f59e0b 125%);
+      --g-splash-accent: #fde68a;
+    }
+    #app[data-palette="emerald"][data-mode="dark"] {
+      --g-bg: #0b1813;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(700px 380px at 5% 18%, rgba(245, 158, 11, 0.1), transparent 60%);
+      --g-surface: #13271f;
+      --g-surface-soft: #173026;
+      --g-surface-muted: #1b382c;
+      --g-border: rgba(167, 243, 208, 0.12);
+      --g-border-strong: rgba(167, 243, 208, 0.22);
+      --g-fg: #eef8f3;
+      --g-muted: #9cc0af;
+      --g-placeholder: #6e9483;
+      --g-primary: #10b981;
+      --g-primary-dark: #059669;
+      --g-primary-fg: #042218;
+      --g-primary-soft: rgba(16, 185, 129, 0.18);
+      --g-accent: #fbbf24;
+      --g-accent-soft: rgba(251, 191, 36, 0.16);
+      --g-danger: #fb7185;
+      --g-danger-dark: #e11d48;
+      --g-danger-soft: rgba(251, 113, 133, 0.18);
+      --g-success: #34d399;
+      --g-success-soft: rgba(52, 211, 153, 0.18);
+      --g-focus: rgba(52, 211, 153, 0.65);
+      --g-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --g-shadow-sm: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+      --g-hero-bg: linear-gradient(145deg, #065f46 0%, #0f766e 55%, #b45309 125%);
+      --g-splash-bg: linear-gradient(155deg, #064e3b 0%, #115e59 52%, #b45309 128%);
+      --g-splash-accent: #fde68a;
+    }
+
+    /* 2. المتوسط — Bright Azure Sky, Sunlit Coral & Deep Teal */
+    #app[data-palette="mediterranean"][data-mode="light"] {
+      --g-bg: #f0f7fc;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(14, 165, 233, 0.15), transparent 60%),
+        radial-gradient(700px 380px at 8% 18%, rgba(251, 146, 60, 0.12), transparent 60%);
+      --g-surface: #ffffff;
+      --g-surface-soft: #f5fafe;
+      --g-surface-muted: #e3f1fa;
+      --g-border: rgba(12, 74, 110, 0.11);
+      --g-border-strong: rgba(12, 74, 110, 0.2);
+      --g-fg: #0d2536;
+      --g-muted: #466982;
+      --g-placeholder: #7898b0;
+      --g-primary: #0284c7;
+      --g-primary-dark: #0369a1;
+      --g-primary-fg: #ffffff;
+      --g-primary-soft: #ddf1fc;
+      --g-accent: #ea580c;
+      --g-accent-soft: #ffefe4;
+      --g-danger: #e11d48;
+      --g-danger-dark: #be123c;
+      --g-danger-soft: #ffe6ec;
+      --g-success: #059669;
+      --g-success-soft: #dcf5e8;
+      --g-focus: rgba(2, 132, 199, 0.55);
+      --g-shadow: 0 10px 28px -12px rgba(7, 89, 133, 0.16), 0 2px 6px rgba(7, 89, 133, 0.05);
+      --g-shadow-sm: 0 4px 14px -6px rgba(7, 89, 133, 0.12);
+      --g-hero-bg: linear-gradient(145deg, #0284c7 0%, #0891b2 55%, #ea580c 122%);
+      --g-splash-bg: linear-gradient(155deg, #0369a1 0%, #0891b2 50%, #f97316 126%);
+      --g-splash-accent: #fed7aa;
+    }
+    #app[data-palette="mediterranean"][data-mode="dark"] {
+      --g-bg: #0a1620;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 8% 18%, rgba(251, 146, 60, 0.1), transparent 60%);
+      --g-surface: #112433;
+      --g-surface-soft: #152b3d;
+      --g-surface-muted: #193449;
+      --g-border: rgba(186, 230, 253, 0.12);
+      --g-border-strong: rgba(186, 230, 253, 0.22);
+      --g-fg: #edf6fc;
+      --g-muted: #94b6cf;
+      --g-placeholder: #6c8fa8;
+      --g-primary: #38bdf8;
+      --g-primary-dark: #0284c7;
+      --g-primary-fg: #052030;
+      --g-primary-soft: rgba(56, 189, 248, 0.18);
+      --g-accent: #fb923c;
+      --g-accent-soft: rgba(251, 146, 60, 0.16);
+      --g-danger: #fb7185;
+      --g-danger-dark: #e11d48;
+      --g-danger-soft: rgba(251, 113, 133, 0.18);
+      --g-success: #34d399;
+      --g-success-soft: rgba(52, 211, 153, 0.18);
+      --g-focus: rgba(56, 189, 248, 0.65);
+      --g-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --g-shadow-sm: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+      --g-hero-bg: linear-gradient(145deg, #075985 0%, #0e7490 55%, #c2410c 128%);
+      --g-splash-bg: linear-gradient(155deg, #0c4a6e 0%, #0e7490 52%, #c2410c 130%);
+      --g-splash-accent: #fed7aa;
+    }
+
+    /* 3. الصحراء الذهبية — Warm Amber, Terracotta & Oasis Teal */
+    #app[data-palette="sahara"][data-mode="light"] {
+      --g-bg: #fcf5ec;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(245, 158, 11, 0.16), transparent 60%),
+        radial-gradient(700px 380px at 8% 18%, rgba(13, 148, 136, 0.12), transparent 60%);
+      --g-surface: #ffffff;
+      --g-surface-soft: #fdf8f2;
+      --g-surface-muted: #f7ead8;
+      --g-border: rgba(120, 53, 15, 0.12);
+      --g-border-strong: rgba(120, 53, 15, 0.22);
+      --g-fg: #2b190c;
+      --g-muted: #705037;
+      --g-placeholder: #9d7d62;
+      --g-primary: #d97706;
+      --g-primary-dark: #b45309;
+      --g-primary-fg: #ffffff;
+      --g-primary-soft: #fef1d8;
+      --g-accent: #0f766e;
+      --g-accent-soft: #ddf4f1;
+      --g-danger: #dc2626;
+      --g-danger-dark: #b91c1c;
+      --g-danger-soft: #fee7e7;
+      --g-success: #0d9488;
+      --g-success-soft: #ddf4f1;
+      --g-focus: rgba(217, 119, 6, 0.55);
+      --g-shadow: 0 10px 28px -12px rgba(146, 64, 14, 0.16), 0 2px 6px rgba(146, 64, 14, 0.05);
+      --g-shadow-sm: 0 4px 14px -6px rgba(146, 64, 14, 0.12);
+      --g-hero-bg: linear-gradient(145deg, #d97706 0%, #c2410c 56%, #0d9488 128%);
+      --g-splash-bg: linear-gradient(155deg, #b45309 0%, #c2410c 48%, #0d9488 124%);
+      --g-splash-accent: #99f6e4;
+    }
+    #app[data-palette="sahara"][data-mode="dark"] {
+      --g-bg: #18110b;
+      --g-bg-sheen:
+        radial-gradient(900px 420px at 90% -8%, rgba(245, 158, 11, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 8% 18%, rgba(45, 212, 191, 0.1), transparent 60%);
+      --g-surface: #251a11;
+      --g-surface-soft: #2c2015;
+      --g-surface-muted: #352518;
+      --g-border: rgba(253, 230, 138, 0.13);
+      --g-border-strong: rgba(253, 230, 138, 0.24);
+      --g-fg: #fdf4e9;
+      --g-muted: #cbb093;
+      --g-placeholder: #9d8064;
+      --g-primary: #f59e0b;
+      --g-primary-dark: #d97706;
+      --g-primary-fg: #2b1804;
+      --g-primary-soft: rgba(245, 158, 11, 0.18);
+      --g-accent: #2dd4bf;
+      --g-accent-soft: rgba(45, 212, 191, 0.16);
+      --g-danger: #f87171;
+      --g-danger-dark: #dc2626;
+      --g-danger-soft: rgba(248, 113, 113, 0.18);
+      --g-success: #2dd4bf;
+      --g-success-soft: rgba(45, 212, 191, 0.16);
+      --g-focus: rgba(245, 158, 11, 0.65);
+      --g-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.26);
+      --g-shadow-sm: 0 6px 16px -6px rgba(0, 0, 0, 0.42);
+      --g-hero-bg: linear-gradient(145deg, #92400e 0%, #9a3412 56%, #0f766e 128%);
+      --g-splash-bg: linear-gradient(155deg, #78350f 0%, #9a3412 50%, #0f766e 126%);
+      --g-splash-accent: #99f6e4;
+    }
+
+    /* ==========================================================
+       Animations
+       ========================================================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softPop {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes splashExit {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(1.03); }
+    }
+
+    .anim-in { animation: fadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop { animation: softPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-exit { animation: splashExit 320ms ease forwards; }
+
+    @keyframes phoneFloat3D {
+      0%, 100% {
+        transform: rotateY(-16deg) rotateX(9deg) rotateZ(-1.5deg) translateY(0px);
+      }
+      50% {
+        transform: rotateY(-9deg) rotateX(6deg) rotateZ(0.8deg) translateY(-10px);
+      }
+    }
+    @keyframes stripeGlide {
+      from { background-position: 0 0; }
+      to { background-position: 40px 0; }
+    }
+    @keyframes sheenSweep {
+      0%, 100% { opacity: 0.22; transform: translateX(-18%) rotate(18deg); }
+      50% { opacity: 0.42; transform: translateX(8%) rotate(18deg); }
+    }
+    @keyframes floorPulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(0.9); opacity: 0.35; }
+    }
+
+    /* ==========================================================
+       SPLASH / 3D PHONE WAITING SCREEN (No numeric timer)
+       ========================================================== */
+    .splash-screen {
+      min-height: 100vh;
+      width: 100%;
+      background: var(--g-splash-bg);
+      color: #f6f4fc;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 16px 32px;
+      text-align: center;
+    }
+
+    .splash-rosette {
+      position: absolute;
+      width: min(620px, 145vw);
+      height: min(620px, 145vw);
+      opacity: 0.1;
+      pointer-events: none;
+      color: var(--g-splash-accent);
+      animation: slowSpin 52s linear infinite;
+    }
+
+    .splash-glow-1,
+    .splash-glow-2 {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(52px);
+    }
+    .splash-glow-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -80px;
+      background: rgba(163, 22, 50, 0.45);
+    }
+    .splash-glow-2 {
+      width: 320px;
+      height: 320px;
+      bottom: -95px;
+      left: -70px;
+      background: rgba(139, 124, 246, 0.35);
+    }
+
+    .splash-top-bar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    /* 3D Smartphone Stage */
+    .phone-stage {
+      position: relative;
+      z-index: 2;
+      perspective: 1300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 18px;
+    }
+
+    .phone-3d {
+      position: relative;
+      width: min(292px, 84vw);
+      min-height: 500px;
+      border-radius: 46px;
+      padding: 13px;
+      background: linear-gradient(145deg, #2d2538 0%, #14101a 48%, #3c101d 100%);
+      transform-style: preserve-3d;
+      transform: rotateY(-16deg) rotateX(9deg) rotateZ(-1.5deg);
+      animation: phoneFloat3D 6.2s ease-in-out infinite;
+      box-shadow:
+        1px 1px 0 #4d1727,
+        2px 2px 0 #431322,
+        4px 4px 0 #360f1c,
+        6px 6px 0 #260d17,
+        8px 8px 0 #1b0b13,
+        11px 12px 0 #11080e,
+        13px 14px 0 #0a060a,
+        24px 36px 54px rgba(0, 0, 0, 0.72),
+        -12px -8px 42px rgba(139, 124, 246, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(184, 175, 255, 0.24);
+    }
+
+    /* Side hardware buttons on the 3D frame */
+    .phone-btn-power,
+    .phone-btn-vol1,
+    .phone-btn-vol2 {
+      position: absolute;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #5e1b2f, #271b30);
+      pointer-events: none;
+    }
+    .phone-btn-power {
+      right: -5px;
+      top: 132px;
+      width: 4px;
+      height: 54px;
+    }
+    .phone-btn-vol1 {
+      left: -4px;
+      top: 112px;
+      width: 3px;
+      height: 36px;
+    }
+    .phone-btn-vol2 {
+      left: -4px;
+      top: 158px;
+      width: 3px;
+      height: 36px;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      min-height: 474px;
+      border-radius: 35px;
+      overflow: hidden;
+      background:
+        radial-gradient(240px 200px at 82% 14%, rgba(163, 22, 50, 0.42), transparent 72%),
+        radial-gradient(230px 220px at 14% 88%, rgba(124, 110, 232, 0.36), transparent 72%),
+        linear-gradient(168deg, #100c15 0%, #191221 55%, #0c0910 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Glass reflection sweep */
+    .phone-sheen {
+      position: absolute;
+      top: -25%;
+      left: -20%;
+      width: 70%;
+      height: 150%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      pointer-events: none;
+      animation: sheenSweep 6.8s ease-in-out infinite;
+    }
+
+    /* Dynamic island */
+    .phone-island {
+      width: 88px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #050407;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 9px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    .phone-camera {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #8b7cf6, #1d1638 65%, #08060d 100%);
+    }
+
+    .phone-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .phone-emblem {
+      width: 86px;
+      height: 86px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(163, 22, 50, 0.34) 0%, rgba(124, 110, 232, 0.28) 100%);
+      border: 1px solid rgba(184, 175, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .phone-app-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .phone-app-sub {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--g-splash-accent);
+      opacity: 0.92;
+    }
+
+    .phone-tip-mini {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(184, 175, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #e6e1f4;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* 3D Rounded Cylinder Progress Bar with Animated Stripes */
+    .phone-loader-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cylinder-track {
+      position: relative;
+      width: 100%;
+      height: 24px;
+      border-radius: 9999px;
+      padding: 3px;
+      background: linear-gradient(180deg, #07050a 0%, #1c1626 52%, #0c0912 100%);
+      border: 1px solid rgba(184, 175, 255, 0.24);
+      box-shadow:
+        inset 0 4px 8px rgba(0, 0, 0, 0.85),
+        inset 0 -2px 4px rgba(184, 175, 255, 0.12),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* Glossy glass top reflection along the cylinder */
+    .cylinder-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cylinder-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #6e0f24 0%, #b51b3a 42%, #7c6ee8 82%, #a89bff 100%);
+      box-shadow:
+        0 0 14px rgba(163, 22, 50, 0.55),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.32);
+      transition: width 120ms linear;
+    }
+
+    /* Animated moving diagonal stripes filling the cylinder */
+    .cylinder-stripes {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -52deg,
+        rgba(255, 255, 255, 0.34) 0px,
+        rgba(255, 255, 255, 0.34) 8px,
+        transparent 8px,
+        transparent 18px
+      );
+      background-size: 40px 40px;
+      animation: stripeGlide 0.9s linear infinite;
+    }
+
+    .phone-status-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #c8bfe3;
+      min-height: 18px;
+    }
+
+    .phone-home-bar {
+      width: 96px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-floor-shadow {
+      width: 210px;
+      height: 24px;
+      margin-top: 16px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+      animation: floorPulse 6.2s ease-in-out infinite;
+    }
+
+    .splash-skip-row {
+      position: relative;
+      z-index: 3;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .splash-btn-primary {
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #a31632 0%, #681228 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+    .splash-btn-primary:hover { transform: translateY(-2px); opacity: 0.96; }
+    .splash-btn-primary:active { transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .phone-3d, .phone-floor-shadow, .phone-sheen, .splash-rosette, .cylinder-stripes {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================
+       INNER SHELL & HEADER
+       ========================================================== */
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .shell { padding: 24px 22px 48px; gap: 20px; }
+    }
+
+    .app-header {
+      background: var(--g-hero-bg);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 16px 18px;
+      box-shadow: var(--g-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 520px) {
+      .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 20px;
+        gap: 14px;
+      }
+    }
+
+    .app-header-deco {
+      position: absolute;
+      left: -38px;
+      bottom: -48px;
+      width: 148px;
+      height: 148px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(19px, 4vw, 23px);
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 520px) {
+      .header-controls {
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+      }
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .swatch.active {
+      transform: scale(1.18);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .h-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transition: background 150ms ease;
+    }
+    .h-pill:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* ==========================================================
+       SURFACES, BIG CARDS & TYPOGRAPHY
+       ========================================================== */
+    .card {
+      background: var(--g-surface);
+      border: 1px solid var(--g-border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--g-shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 24px; }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--g-fg);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--g-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--g-border);
+      margin: 18px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================
+       BIG STEPPER TILES (Players & Spies)
+       ========================================================== */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .counters-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .stepper-tile {
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stepper-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stepper-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--g-fg);
+    }
+
+    .stepper-hint {
+      font-size: 12px;
+      color: var(--g-muted);
+      margin-top: 2px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--g-surface);
+      border: 1px solid var(--g-border-strong);
+      color: var(--g-fg);
+      box-shadow: var(--g-shadow-sm);
+      transition: transform 120ms ease, background 150ms ease;
+    }
+    .step-btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--g-surface-muted); }
+    .step-btn:active:not(:disabled) { transform: scale(0.95); }
+
+    .step-btn.spy {
+      background: var(--g-danger-soft);
+      color: var(--g-danger);
+      border-color: rgba(225, 29, 72, 0.22);
+    }
+
+    .step-value {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      min-width: 48px;
+    }
+
+    .role-dots-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: var(--g-surface-muted);
+    }
+
+    .role-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .role-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      transition: transform 180ms ease;
+    }
+    .role-dot.spy { background: var(--g-danger); box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35); }
+    .role-dot.innocent { background: var(--g-success); box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3); }
+
+    .range-slider {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--g-primary);
+      cursor: pointer;
+    }
+
+    /* ==========================================================
+       PLAYER NAME FIELDS (Large & Friendly)
+       ========================================================== */
+    .names-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 460px) {
+      .names-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .name-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      border-radius: 18px;
+      padding: 7px 10px 7px 12px;
+      min-height: 54px;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .name-field:focus-within {
+      border-color: var(--g-primary);
+      background: var(--g-surface);
+      box-shadow: 0 0 0 3px var(--g-primary-soft);
+    }
+
+    .name-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .name-input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--g-fg);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+    .name-input::placeholder { color: var(--g-placeholder); font-weight: 500; }
+
+    /* ==========================================================
+       BIG CATEGORY, DIFFICULTY & OPTION TILES
+       ========================================================== */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      perspective: 1100px;
+      padding: 4px 2px 10px;
+    }
+    @media (min-width: 580px) {
+      .cat-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @keyframes orbFloat3D {
+      0%, 100% { transform: translateZ(20px) translateY(0px) scale(1); }
+      50% { transform: translateZ(24px) translateY(-4px) scale(1.04); }
+    }
+    @keyframes sheenSlide3D {
+      0% { transform: translateX(140%) skewX(-22deg); opacity: 0; }
+      25% { opacity: 0.45; }
+      100% { transform: translateX(-160%) skewX(-22deg); opacity: 0; }
+    }
+
+    .cat-tile {
+      --cat-c1: #7c3aed;
+      --cat-c2: #a31632;
+      --cat-edge: #1e1828;
+      --cat-glow: rgba(149, 134, 247, 0.34);
+      --cat-soft-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+      --cat-orb-bg: linear-gradient(145deg, rgba(149, 134, 247, 0.28), rgba(163, 22, 50, 0.28));
+
+      position: relative;
+      min-height: 126px;
+      border-radius: 24px;
+      padding: 16px 12px 15px;
+      background:
+        var(--cat-soft-bg),
+        var(--g-surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top-color: rgba(255, 255, 255, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      color: var(--g-fg);
+      transform-style: preserve-3d;
+      transform: translateY(0) rotateX(0deg) rotateY(0deg);
+      box-shadow:
+        0 6px 0 var(--cat-edge),
+        0 14px 26px -10px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.18);
+      transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 220ms ease,
+        border-color 220ms ease;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Per-category modern 3D accents */
+    .cat-tile[data-cat="all"] {
+      --cat-c1: #a31632;
+      --cat-c2: #7c6ee8;
+      --cat-edge: #381020;
+      --cat-glow: rgba(163, 22, 50, 0.44);
+      --cat-orb-bg: linear-gradient(145deg, #c21d42 0%, #7c6ee8 100%);
+      grid-column: 1 / -1;
+      min-height: 92px;
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: right;
+      padding: 15px 18px;
+      gap: 14px;
+    }
+    .cat-tile[data-cat="food"] {
+      --cat-c1: #ea580c;
+      --cat-c2: #f59e0b;
+      --cat-edge: #4d1f07;
+      --cat-glow: rgba(245, 158, 11, 0.4);
+      --cat-orb-bg: linear-gradient(145deg, #fb923c 0%, #d97706 100%);
+    }
+    .cat-tile[data-cat="traditions"] {
+      --cat-c1: #8b5cf6;
+      --cat-c2: #ec4899;
+      --cat-edge: #2f144c;
+      --cat-glow: rgba(236, 72, 153, 0.38);
+      --cat-orb-bg: linear-gradient(145deg, #a78bfa 0%, #db2777 100%);
+    }
+    .cat-tile[data-cat="daily"] {
+      --cat-c1: #0284c7;
+      --cat-c2: #14b8a6;
+      --cat-edge: #0a2d44;
+      --cat-glow: rgba(20, 184, 166, 0.38);
+      --cat-orb-bg: linear-gradient(145deg, #38bdf8 0%, #0d9488 100%);
+    }
+    .cat-tile[data-cat="games"] {
+      --cat-c1: #10b981;
+      --cat-c2: #06b6d4;
+      --cat-edge: #083329;
+      --cat-glow: rgba(16, 185, 129, 0.4);
+      --cat-orb-bg: linear-gradient(145deg, #34d399 0%, #0891b2 100%);
+    }
+
+    /* Light-mode tuning so 3D edges stay crisp and clean */
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile {
+      --cat-soft-bg: linear-gradient(155deg, #ffffff 0%, #f4f7f5 100%);
+      border-color: rgba(15, 23, 42, 0.09);
+      border-top-color: #ffffff;
+      box-shadow:
+        0 6px 0 rgba(15, 23, 42, 0.14),
+        0 14px 24px -10px rgba(15, 23, 42, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -6px 12px rgba(15, 23, 42, 0.04);
+    }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile[data-cat="all"] { --cat-edge: rgba(120, 20, 48, 0.28); }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile[data-cat="food"] { --cat-edge: rgba(194, 65, 12, 0.28); }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile[data-cat="traditions"] { --cat-edge: rgba(126, 34, 206, 0.28); }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile[data-cat="daily"] { --cat-edge: rgba(3, 105, 161, 0.28); }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile[data-cat="games"] { --cat-edge: rgba(4, 120, 87, 0.28); }
+
+    /* Ambient tinted aura glow inside each card */
+    .cat-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(140px 90px at 50% -10%, var(--cat-glow), transparent 72%);
+      opacity: 0.42;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      z-index: 0;
+    }
+
+    /* Diagonal glass sheen sweep on hover */
+    .cat-tile::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: translateX(180%) skewX(-22deg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cat-tile:hover {
+      transform: translateY(-5px) rotateX(6deg) rotateY(-2deg);
+      box-shadow:
+        0 10px 0 var(--cat-edge),
+        0 22px 34px -10px var(--cat-glow),
+        0 16px 28px -12px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+    .cat-tile:hover::after { opacity: 0.78; }
+    .cat-tile:hover::before { animation: sheenSlide3D 720ms ease forwards; }
+
+    .cat-tile:active {
+      transform: translateY(4px) scale(0.985);
+      box-shadow:
+        0 2px 0 var(--cat-edge),
+        0 6px 14px -6px rgba(0, 0, 0, 0.45),
+        inset 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .cat-tile.active {
+      background: linear-gradient(140deg, var(--cat-c1) 0%, var(--cat-c2) 115%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.42);
+      border-top-color: rgba(255, 255, 255, 0.62);
+      box-shadow:
+        0 7px 0 var(--cat-edge),
+        0 18px 34px -8px var(--cat-glow),
+        0 10px 22px -10px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.18);
+    }
+    .cat-tile.active::after {
+      opacity: 0.9;
+      background: radial-gradient(160px 90px at 50% -18%, rgba(255, 255, 255, 0.42), transparent 72%);
+    }
+
+    .cat-hero-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    /* Elevated 3D icon orb pedestal */
+    .cat-icon-3d {
+      position: relative;
+      z-index: 2;
+      width: 50px;
+      height: 50px;
+      border-radius: 17px;
+      background: var(--cat-orb-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transform: translateZ(18px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.28),
+        0 10px 18px -6px rgba(0, 0, 0, 0.42),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    }
+    .cat-icon-3d::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 7px;
+      right: 7px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent);
+      pointer-events: none;
+    }
+    .cat-tile:hover .cat-icon-3d {
+      transform: translateZ(26px) translateY(-2px) scale(1.06) rotate(-4deg);
+    }
+    .cat-tile.active .cat-icon-3d {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.56);
+      animation: orbFloat3D 3.4s ease-in-out infinite;
+    }
+
+    .cat-emoji {
+      font-size: 25px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.32));
+    }
+
+    .cat-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    .cat-tile[data-cat="all"] .cat-meta {
+      align-items: flex-start;
+    }
+
+    .cat-name {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+    .cat-tile[data-cat="all"] .cat-name { font-size: 16px; }
+
+    .cat-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.78;
+      line-height: 1.35;
+    }
+    .cat-tile.active .cat-sub { opacity: 0.92; }
+
+    .cat-count {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--g-fg);
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #app[data-mode="light"]:not([data-palette="crimson_noir"]) .cat-tile:not(.active) .cat-count {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.08);
+      color: var(--g-fg);
+    }
+    .cat-tile.active .cat-count {
+      background: rgba(0, 0, 0, 0.24);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+
+    .cat-check {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--cat-c1);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-tile.active .cat-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .cat-tile[data-cat="all"] .cat-check {
+      position: static;
+      display: none;
+    }
+    .cat-tile[data-cat="all"].active .cat-check {
+      display: flex;
+    }
+    .cat-hero-end {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 420px) {
+      .cat-tile[data-cat="all"] {
+        padding: 13px 14px;
+      }
+      .cat-tile[data-cat="all"] .cat-sub {
+        display: none;
+      }
+      .cat-tile {
+        min-height: 118px;
+        padding: 14px 10px 13px;
+      }
+    }
+
+    .wiki-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--g-accent);
+      background: var(--g-accent-soft);
+      border: 1px solid var(--g-border-strong);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cat-tile, .cat-icon-3d, .cat-tile::before {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .diff-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .diff-tile {
+      min-height: 58px;
+      border-radius: 18px;
+      padding: 10px 12px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 150ms ease, background 150ms ease;
+    }
+    .diff-tile:hover { transform: translateY(-1px); background: var(--g-surface-muted); }
+    .diff-tile.active {
+      background: var(--g-primary);
+      color: var(--g-primary-fg);
+      border-color: var(--g-primary);
+      box-shadow: var(--g-shadow-sm);
+    }
+
+    .diff-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 12px;
+    }
+    .diff-bar {
+      width: 5px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.28;
+    }
+    .diff-bar.on { opacity: 1; }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .toggle-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .toggle-tile {
+      min-height: 66px;
+      border-radius: 20px;
+      padding: 12px 16px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .toggle-tile.on {
+      background: var(--g-accent-soft);
+      border-color: var(--g-accent);
+    }
+
+    .toggle-switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--g-border-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 180ms ease;
+    }
+    .toggle-tile.on .toggle-switch { background: var(--g-accent); }
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 180ms ease;
+    }
+    .toggle-tile.on .toggle-knob { transform: translateX(-18px); }
+
+    .timer-picks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .timer-pick {
+      min-height: 50px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      transition: transform 140ms ease, background 150ms ease;
+    }
+    .timer-pick.active {
+      background: var(--g-accent);
+      color: #ffffff;
+      border-color: var(--g-accent);
+      box-shadow: var(--g-shadow-sm);
+    }
+
+    /* ==========================================================
+       PRIMARY / SECONDARY BIG BUTTONS
+       ========================================================== */
+    .btn-primary {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 20px;
+      padding: 14px 20px;
+      background: var(--g-primary);
+      color: var(--g-primary-fg);
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 12px 26px -10px var(--g-primary);
+      transition: transform 150ms ease, opacity 150ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.96; }
+    .btn-primary:active:not(:disabled) { transform: scale(0.985); }
+
+    .btn-danger {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 20px;
+      padding: 14px 20px;
+      background: var(--g-danger);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 12px 26px -10px var(--g-danger);
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+    .btn-danger:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-danger:active:not(:disabled) { transform: scale(0.985); }
+
+    .btn-soft {
+      min-height: 54px;
+      border-radius: 18px;
+      padding: 12px 18px;
+      background: var(--g-surface-muted);
+      border: 1px solid var(--g-border);
+      color: var(--g-fg);
+      font-size: 15px;
+      font-weight: 800;
+      transition: background 150ms ease, transform 140ms ease;
+    }
+    .btn-soft:hover:not(:disabled) { transform: translateY(-1px); }
+
+    /* ==========================================================
+       HANDOFF / SECRET REVEAL SCREEN
+       ========================================================== */
+    .handoff-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .p-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: var(--g-border-strong);
+      transition: transform 200ms ease, background 200ms ease;
+    }
+    .p-dot.done { background: var(--g-success); }
+    .p-dot.current { background: var(--g-primary); transform: scale(1.32); }
+
+    .reveal-card {
+      text-align: center;
+      padding: 32px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .reveal-icon {
+      width: 86px;
+      height: 86px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: var(--g-shadow-sm);
+    }
+
+    .secret-word-box {
+      width: 100%;
+      padding: 20px 16px;
+      border-radius: 22px;
+      background: var(--g-success-soft);
+    }
+
+    .secret-word {
+      font-size: clamp(32px, 8vw, 46px);
+      font-weight: 900;
+      color: var(--g-fg);
+      line-height: 1.2;
+      margin: 4px 0 0;
+    }
+
+    .info-panel {
+      width: 100%;
+      text-align: right;
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================
+       PLAY / DISCUSSION SCREEN
+       ========================================================== */
+    .play-top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .play-top-grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+
+    .timer-ring-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .phase-tile {
+      min-height: 54px;
+      border-radius: 18px;
+      padding: 8px 10px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--g-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 140ms ease, background 150ms ease;
+    }
+    .phase-tile.active {
+      background: var(--g-primary);
+      color: var(--g-primary-fg);
+      border-color: var(--g-primary);
+      box-shadow: var(--g-shadow-sm);
+    }
+
+    .peek-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .peek-chips { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .peek-chip {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 140ms ease, background 150ms ease;
+    }
+    .peek-chip:hover { transform: translateY(-1px); background: var(--g-surface-muted); }
+
+    /* ==========================================================
+       RESULTS & SCOREBOARD
+       ========================================================== */
+    .spy-reveal-hero {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--g-danger-soft);
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      border-radius: 26px;
+      box-shadow: var(--g-shadow);
+    }
+
+    .spy-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .spy-name-pill {
+      padding: 10px 22px;
+      border-radius: 18px;
+      background: var(--g-danger);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px -8px var(--g-danger);
+    }
+
+    .winner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 480px) {
+      .winner-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .winner-btn {
+      min-height: 58px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform 140ms ease, background 150ms ease;
+    }
+    .winner-btn:hover { transform: translateY(-1px); }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+    }
+
+    .score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 480px) {
+      .actions-row { grid-template-columns: 1.4fr 1fr; }
+    }
+
+    /* ==========================================================
+       MODAL (Peek / Rules)
+       ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 20, 16, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--g-surface);
+      color: var(--g-fg);
+      border: 1px solid var(--g-border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ==========================================================
+       TWO-PAGE INNER INTERFACE (Setup Redesign)
+       ========================================================== */
+    @keyframes pageEnterNext {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pageEnterPrev {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-page-next { animation: pageEnterNext 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-page-prev { animation: pageEnterPrev 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .shell.has-bottom-dock {
+      padding-bottom: 122px;
+    }
+
+    /* Top 2-Page Segmented Stepper */
+    .setup-stepper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 22px;
+      background: var(--g-surface);
+      border: 1px solid var(--g-border);
+      box-shadow: var(--g-shadow-sm);
+    }
+
+    .setup-step-tab {
+      min-height: 48px;
+      border-radius: 16px;
+      padding: 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g-muted);
+      transition: background 180ms ease, color 180ms ease, transform 140ms ease, box-shadow 180ms ease;
+    }
+    @media (min-width: 480px) {
+      .setup-step-tab {
+        padding: 8px 12px;
+        gap: 8px;
+        font-size: 13px;
+      }
+    }
+    .setup-step-tab:hover:not(.active) {
+      background: var(--g-surface-soft);
+      color: var(--g-fg);
+    }
+    .setup-step-tab.active {
+      background: var(--g-primary);
+      color: var(--g-primary-fg);
+      box-shadow: 0 8px 18px -8px var(--g-primary);
+    }
+
+    .step-tab-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--g-surface-muted);
+      color: var(--g-fg);
+    }
+    .setup-step-tab.active .step-tab-num {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .setup-step-tab.done .step-tab-num {
+      background: var(--g-success-soft);
+      color: var(--g-success);
+    }
+
+    .setup-step-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Page Intro Strip */
+    .page-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 4px;
+    }
+    .page-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g-accent);
+      margin: 0 0 3px;
+    }
+    .page-heading {
+      margin: 0;
+      font-size: clamp(20px, 4.5vw, 24px);
+      font-weight: 900;
+      color: var(--g-fg);
+      line-height: 1.25;
+    }
+    .page-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--g-muted);
+    }
+
+    /* Enhanced Range Slider (RTL fill track) */
+    .range-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--g-surface-muted);
+      outline: none;
+      cursor: pointer;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 4px solid var(--g-primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 140ms ease;
+    }
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .range-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 4px solid var(--g-primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--g-muted);
+      padding: 0 4px;
+    }
+
+    /* Visual Spy / Innocent Ratio Bar */
+    .balance-panel {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .balance-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .balance-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--g-surface-muted);
+      overflow: hidden;
+      display: flex;
+      gap: 3px;
+    }
+    .balance-seg-spy {
+      height: 100%;
+      background: var(--g-danger);
+      border-radius: 9999px;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .balance-seg-innocent {
+      height: 100%;
+      background: var(--g-success);
+      border-radius: 9999px;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .balance-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Quick Player Presets */
+    .quick-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .preset-chip {
+      min-height: 36px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--g-surface);
+      border: 1px solid var(--g-border);
+      color: var(--g-muted);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .preset-chip:hover {
+      background: var(--g-surface-muted);
+      color: var(--g-fg);
+    }
+    .preset-chip.active {
+      background: var(--g-primary-soft);
+      border-color: var(--g-primary);
+      color: var(--g-fg);
+    }
+
+    /* Collapsible Player Names Card */
+    .names-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      padding: 2px 0;
+    }
+    .names-preview {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--g-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chevron-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 13px;
+      background: var(--g-surface-muted);
+      border: 1px solid var(--g-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g-fg);
+      flex-shrink: 0;
+      transition: background 150ms ease;
+    }
+    .names-toggle-btn:hover .chevron-pill {
+      background: var(--g-primary-soft);
+    }
+
+    /* Squad Recap Bar (Top of Page 2) */
+    .squad-recap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background: var(--g-surface);
+      border: 1px solid var(--g-border);
+      box-shadow: var(--g-shadow-sm);
+    }
+    .squad-recap-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .squad-recap-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--g-primary-soft);
+      color: var(--g-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .squad-recap-text {
+      min-width: 0;
+    }
+    .squad-recap-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--g-fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .squad-recap-sub {
+      font-size: 12px;
+      color: var(--g-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .squad-edit-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 13px;
+      background: var(--g-surface-muted);
+      border: 1px solid var(--g-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g-fg);
+      flex-shrink: 0;
+      transition: transform 140ms ease, background 150ms ease;
+    }
+    .squad-edit-btn:hover {
+      background: var(--g-primary-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Time Selector Card (Page 2) */
+    .time-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      margin-bottom: 14px;
+    }
+    .time-dial-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .time-dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .time-dial-readout {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--g-fg);
+    }
+    .time-hero-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .time-hero-big {
+      margin: 0;
+      font-size: clamp(22px, 5vw, 27px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--g-fg);
+    }
+    .time-hero-pace {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--g-accent);
+    }
+
+    .time-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .time-tiles-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .time-tile {
+      min-height: 82px;
+      border-radius: 20px;
+      padding: 12px 10px;
+      background: var(--g-surface-soft);
+      border: 1px solid var(--g-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 150ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .time-tile:hover {
+      transform: translateY(-2px);
+      background: var(--g-surface-muted);
+    }
+    .time-tile.active {
+      background: var(--g-accent);
+      color: #ffffff;
+      border-color: var(--g-accent);
+      box-shadow: 0 10px 22px -10px var(--g-accent);
+    }
+    .time-tile-val {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .time-tile-label {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    /* Fixed Bottom Navigation Box / Dock */
+    .bottom-nav-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+      pointer-events: none;
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px;
+      border-radius: 24px;
+      background: var(--g-surface);
+      background: color-mix(in srgb, var(--g-surface) 92%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--g-border-strong);
+      box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    @media (min-width: 480px) {
+      .bottom-nav-inner { padding: 10px; gap: 10px; }
+    }
+
+    .page-dots-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 4px;
+      flex-shrink: 0;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (min-width: 480px) {
+      .page-dots-indicator { padding: 0 10px; }
+    }
+    .page-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--g-border-strong);
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+    }
+    .nav-dot.active {
+      width: 20px;
+      background: var(--g-primary);
+    }
+    .page-dots-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--g-muted);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .dock-btn-next {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      border-radius: 17px;
+      padding: 12px 14px;
+      background: var(--g-primary);
+      color: var(--g-primary-fg);
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 10px 22px -10px var(--g-primary);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    @media (min-width: 480px) {
+      .dock-btn-next { min-height: 54px; padding: 12px 18px; font-size: 15px; gap: 8px; }
+    }
+    .dock-btn-next:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.96; }
+    .dock-btn-next:active:not(:disabled) { transform: scale(0.98); }
+
+    .dock-label-extra { display: none; }
+    @media (min-width: 460px) {
+      .dock-label-extra { display: inline; }
+    }
+
+    .dock-btn-back {
+      min-height: 52px;
+      border-radius: 17px;
+      padding: 12px 12px;
+      background: var(--g-surface-muted);
+      border: 1px solid var(--g-border);
+      color: var(--g-fg);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 150ms ease, transform 140ms ease;
+    }
+    @media (min-width: 480px) {
+      .dock-btn-back { min-height: 54px; padding: 12px 16px; font-size: 14px; gap: 6px; }
+    }
+    .dock-btn-back:hover { background: var(--g-surface-soft); transform: translateY(-1px); }
+    .dock-btn-back:active { transform: scale(0.98); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-page-next, .anim-page-prev, .balance-seg-spy, .balance-seg-innocent, .nav-dot {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================================
+       App Shell & Safe Area Polish (PWA / Native Android)
+       ========================================================== */
+    html {
+      background-color: #07060a;
+      overscroll-behavior-y: none;
+    }
+    body {
+      overscroll-behavior-y: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    #app {
+      min-height: 100dvh;
+    }
+    .splash-screen {
+      min-height: 100dvh;
+      padding-top: calc(64px + env(safe-area-inset-top));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      padding-left: calc(16px + env(safe-area-inset-left));
+      padding-right: calc(16px + env(safe-area-inset-right));
+    }
+    .splash-top-bar {
+      top: calc(16px + env(safe-area-inset-top));
+      left: calc(16px + env(safe-area-inset-left));
+      right: calc(16px + env(safe-area-inset-right));
+    }
+    .shell {
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(36px, calc(16px + env(safe-area-inset-bottom)));
+    }
+    .shell.has-bottom-dock {
+      padding-bottom: calc(122px + env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+  <div id="app" data-palette="crimson_noir" data-mode="dark"></div>
+
+  <script>
+    const WORD_BANK = [
+      // ==================== أكلات (10) ====================
+      {
+        id: "tamina",
+        word: "الطمينة",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "تتوجد بزاف في المناسبات السعيدة، كيما المولد النبوي الشريف ولا كي يزيد دراري جديد (النفاس).",
+        goodHint: "تتكل في الفرح برك، وكي تدخل للدار تشم ريحتها قبل ما تشوفها.",
+        badHint: "نديروها بالسميد المحمص والعسل والزبدة والقرفة."
+      },
+      {
+        id: "garantita",
+        word: "القرنطيطة",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "تتشرا سخونة من عند الكوشة ولا الطابلة في الحومة، وزايدة بنة كي تبدا العشية.",
+        goodHint: "أكثر حاجة معروفة عند ولاد الحومة كي تكون الميزانية خفيفة والكرش خاوية.",
+        badHint: "مخدومة بالحمص ونزيدولها الكمون والهريسة."
+      },
+      {
+        id: "mhajeb",
+        word: "المحاجب",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "الدار كامل تعرف واش كاين في الكوزينة غير من ريحة الطاجين والحشوة العشية.",
+        goodHint: "اللي يقولك ما تزيدش فيها بزاف يكون ما يعرفش ياكلها كيما لازم.",
+        badHint: "عجينة رقيقة محشية بالبصل والطماطيش والحار."
+      },
+      {
+        id: "chakhchoukha",
+        word: "الشخشوخة",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "أكلة تاع عزايم وجمعة كبيرة، ما تحلى غير كي تكون المائدة معمرة والفاميلة ملمومة.",
+        goodHint: "الخدمة تاعها تشد اليد والوقت، وما يديروهاش في نهار زربة.",
+        badHint: "ورق رقيق متقطع مع مرقة حمراء وحميصة ودجاج."
+      },
+      {
+        id: "berkoukes",
+        word: "البركوكس",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "نهار تصب الشتاء والريح باردة برا، هي أول حاجة تجي في البال باش تسخّن العظم.",
+        goodHint: "تقدر تقول عليها أكبر دوا للبرد عند الجدة والأم.",
+        badHint: "حبوب كبار كيما الطعام بمرقة سخونة وخضرة."
+      },
+      {
+        id: "matlouh",
+        word: "المطلوع",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "ما يخطيش الطاولة في رمضان، وساعات الكوزينة تولي سخونة بزاف غير على جالو.",
+        goodHint: "لازم يرتاح ويأخذ وقتو قبل ما يطيب، والنتيجة تبان كي تقسمو هو سخون.",
+        badHint: "خبز مدور يطيب فوق الطاجين تاع الطين ولا الحديد."
+      },
+      {
+        id: "kalbellouz",
+        word: "قلب اللوز",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "في رمضان بعد التراويح، القعدة مع كاس تاي ولا قهوة ما تكملش بلا طرف منو.",
+        goodHint: "تحلو السهرة بيه، بصح اللي ياكل منو أكثر من اللازم يندم الصباح.",
+        badHint: "معسل ومشرب بالشاربات وفيه اللوز ولا الكاوكاو."
+      },
+      {
+        id: "doubara",
+        word: "الدوبارة",
+        category: "أكلات",
+        difficulty: "hard",
+        example: "الناس تروح مخصوص لبلايص معروفة باش تاكلها سخونة مع القارص والكسرة.",
+        goodHint: "أكلة شتوية أكثر، تشم فيها روح الجنوب الشرقي والحرارة المليحة.",
+        badHint: "حمص ولا فول مطبوخ مع الطماطيش والكمون والحار."
+      },
+      {
+        id: "bourak",
+        word: "البوراك",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "صوت التكسير والقرمشة فوق طاولة رمضان هو إعلان رسمي باللي الفطور بدا.",
+        goodHint: "يتوجد في آخر دقيقة قبل الأذان باش ما يفقدش الهشاشة تاعو.",
+        badHint: "ورق الديول محشي بالبطاطا والفيونداشي ومقلي."
+      },
+      {
+        id: "sfenj",
+        word: "السفنج",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "تشوفو معلّق ولا مصفوف بكري الصباح عند الحانوت، ويجمع الناس مع قهوة حليب.",
+        goodHint: "خفيف على اليد ومرتبط بروايح الصباح بكري عند الدخلة تاع الحي.",
+        badHint: "عجينة خفيفة مقلية في الزيت وتجي منفوخة ومفرغة من الداخل."
+      },
+
+      // ==================== تقاليد (10) ====================
+      {
+        id: "bouqalat",
+        word: "البوقالات",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "في سهرات رمضان بعد التراويح، العائلة تلم فوق السطح ولا في الساحة وتعقد النية قبل ما تسمع الفال.",
+        goodHint: "حاجة قديمة تلم الصغار والكبار في سهرة وحدة، والكل يركز باش يعرف واش مكتوب ليه.",
+        badHint: "شعر شعبي بالنية والخاتم في الماء."
+      },
+      {
+        id: "henna",
+        word: "ليلة الحنة",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "سهرة قبل الفرح الكبير، فيها اللمة والعائلة والزغاريد والدموع تاع الفرحة.",
+        goodHint: "الليلة اللي تسبق البداية الجديدة، وفيها يبان التلاحم تاع الفاميلة كامل.",
+        badHint: "يديرو الحنة والشموع في يد العروسة ولا العريس."
+      },
+      {
+        id: "waziaa",
+        word: "الوزيعة",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "عادة قديمة في الدشور والقرى، الناس كامل تشارك وتتقاسم باش حتى واحد ما يحس بالفرق.",
+        goodHint: "قمة التكافل الجماعي: الكل يشارك والكل يرجع لدارو فرحان بنفس المقدار.",
+        badHint: "يذبحوا عجل ولا ثور ويقسموا اللحم بالتساوي على العائلات."
+      },
+      {
+        id: "twiza",
+        word: "التويزة",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "نهار جار ولا فلاح يكون عندو خدمة كبيرة، ولاد الدشرة يتلموا يعاونوه بلا مقابل.",
+        goodHint: "تثبت بلي اليد الوحدة ما تصفقش، وبلي الناس في وقت الشدة تلقاها ديما واقفة.",
+        badHint: "عاون جماعي مجاني في الحصاد ولا بنيان دار."
+      },
+      {
+        id: "djahaz",
+        word: "جهاز العروسة",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "الأمهات والبنات يبداو يحضرولو بشهور طويلة قبل العرس، وكل قطعة تتحفظ بعناية.",
+        goodHint: "مشروع طويل يبدأ بالتخبي والانتقاء، وما يبان للناس كامل غير كي يقرب الأوان.",
+        badHint: "الحوايج والفراش والمواعن اللي تديهم العروسة لدار راجلها."
+      },
+      {
+        id: "hammam",
+        word: "الحمام الشعبي",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "روحة أسبوعية مشهورة، الناس تدخل تعبانة وتخرج تحس روحها خفيفة وراقدة على بكري.",
+        goodHint: "بلاصة تخلّي التليفون بعيد فيها، وفيها حكايات وتقاسيم ما تخلصش.",
+        badHint: "ماء سخون وبخار وكيس وحكّان في دار الحمّام."
+      },
+      {
+        id: "mawlid",
+        word: "سهرة المولد النبوي",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "ليلة مميزة في العام كامل، الدراري يفرحوا فيها والدار تكون مضوية وريحتها بنينة.",
+        goodHint: "ليلة تجمع بين الروحانية وفرحة الصغار، وليها أجواء خاصة ما تتشابهش مع غيرها.",
+        badHint: "نشعلو الشموع ونطيبو الطمينة والشخشوخة ونسمعو المديح."
+      },
+      {
+        id: "zaghrouta",
+        word: "الزغروتة",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "أول ما ينجح واحد في الباك ولا يتعرس، تسمعها تطلع في الحومة وتفرح الجيران كامل.",
+        goodHint: "وسيلة إعلان رسمية عن الفرح في الجزائر، توصل بلا تليفون وبلا رسائل.",
+        badHint: "صوت عالي تاع الفرح يديروه النسا بلسانهم."
+      },
+      {
+        id: "gatou_aid",
+        word: "كاطو العيد",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "في الأيام الأخيرة من رمضان، الكوزينة تولي ورشة كاملة وما تقدرش تحط حتى مغرفة.",
+        goodHint: "الدار كامل تعيش على حالة طوارئ وتحضير، والصغار يضلوا يسرقوا منو قبل النهار الكبير.",
+        badHint: "الحلويات اللي نطيبوهم للعيد كيما الصابلي والمقروط والتشارك."
+      },
+      {
+        id: "khotba",
+        word: "الخطبة",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "أول زيارة رسمية يتلاقاو فيها عائلتين، والناس تكون متوترة شوية ولابسة مليح.",
+        goodHint: "مناسبة رسمية يكون فيها الضغط والابتسامات المحسوبة في نفس الوقت.",
+        badHint: "كي يروح الراجل وأهله يطلبوا يد البنت للزواج."
+      },
+
+      // ==================== أشياء يومية (10) ====================
+      {
+        id: "gouffa",
+        word: "القفة",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "اللي يخرج بكري للسوق يشري الخضرة، هي أول حاجة يرفدها معاه من عند الباب.",
+        goodHint: "تهز الهم والثقل وما تشكي ما تقول آي، وتريح غير كي تدخل للكوزينة.",
+        badHint: "نديرو فيها البطاطا والطماطيش في المارشي."
+      },
+      {
+        id: "tabouna",
+        word: "الطابونة",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "ما تخرجش ديما من مخباها، بصح كي يجي العرس ولا تعمر الدار بالضياف ما تلقاش خير منها.",
+        goodHint: "قوة احتياطية تخدم غير في المهمات الثقيلة والقدور الكبار.",
+        badHint: "ريشو كبير تاع الڤاز يتحط في الأرض للقدرة الكبيرة."
+      },
+      {
+        id: "berrad",
+        word: "البراد",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "القعدة في العشية ولا مع الضياف ما تحلى غير كي يتحط فوق السينية ويدور على الكل.",
+        goodHint: "العلو تاعو هو يفرّق بين الصنعة والشغل العادي، وصوتو من بعيد يفرح.",
+        badHint: "نطيبو ونصبّو بيه التاي بالنعناع في الكيسان."
+      },
+      {
+        id: "tajine",
+        word: "الطاجين",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "كاين اللي تاع الطين وكاين تاع الحديد، وبلا ما يسخن مليح ما تبدأ حتى حاجة.",
+        goodHint: "ثقيل ومستقر، ويصبر على النار القوية أكثر من باقي المواعن.",
+        badHint: "نطيبو فوقو الكسرة والمطلوع والمحاجب."
+      },
+      {
+        id: "meqrach",
+        word: "المقراش",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "أول ما ينوضوا الناس الصباح بكري ولا في البرد، تلقاه هو الأول فوق النار.",
+        goodHint: "يعيطلك وحدو كي يكمل خدمتو وما يستناكش تطّل عليه.",
+        badHint: "إبريق نغليو فيه الماء للقهوة والتاي."
+      },
+      {
+        id: "gassaa",
+        word: "القصعة",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "تلقاها عند الجدات ديما محفوظة، وما تبان فوق الطاولة غير كي يتلم عدد كبير.",
+        goodHint: "حاضرة بقوة في نهار الجمعة والأعراس، وتخلي الكل ياكل من نفس المكان.",
+        badHint: "صحن كبير تاع اللوح ولا الفخار للطعام والشخشوخة."
+      },
+      {
+        id: "guerba",
+        word: "القربة",
+        category: "أشياء يومية",
+        difficulty: "hard",
+        example: "كانت ومازالت رمز للبرودة الطبيعية عند الناس الكبار وفي الصحراء وقت السخانة.",
+        goodHint: "ما عندهاش تريسيتي ولا موتور، بصح تدير خدمتها أحسن من اللي تتخيل في الصيف.",
+        badHint: "مخدومة من جلد الماعز ونبردو فيها الماء."
+      },
+      {
+        id: "frottoir",
+        word: "الفروطوار",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "في نهار النّتواياج الكبير في الدار، كل واحد يشوفو يعرف بلي الوقت مشا والراحة خلاصت.",
+        goodHint: "سلاح يومي يتحرك مع الصباح بكري ويرتبط بإشعار «ارفع رجليك».",
+        badHint: "عصا ونشاف نسيقوا بيهم الأرض والدروج."
+      },
+      {
+        id: "zerbia",
+        word: "الزربية",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "تعطي للبيت دفء ومنظر، وكي يجي الضيف هي اللي تحسّسو بالترحاب.",
+        goodHint: "تتسرح وتتنفض وتتغسل، وكل منطقة في الجزائر عندها لمستها الخاصة فيها.",
+        badHint: "فراش تاع الصوف يتحط فوق الأرض في الصالون."
+      },
+      {
+        id: "bidoun",
+        word: "البيدون",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "ما يعرف قيمتو غير اللي قاطع عندو الماء في الصيف، ويكون محطوط في الكولوار.",
+        goodHint: "ثقيل كي يتملى وفارغ كي يدخل للدار، وتقدر تقول هو صديق الاحتياط.",
+        badHint: "قرعة بلاستيك كبيرة نعمروا فيها الماء."
+      },
+
+      // ==================== أكلات إضافية من ويكيبيديا (16) ====================
+      {
+        id: "couscous",
+        word: "الكسكس",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "نهار الجمعة في كل دار جزائرية، اللمة والبركة ما تكملش غير كي يتحط فوق الطاولة.",
+        goodHint: "سلطان الأطباق في المناسبات والأعياد، والناس كامل عندها طريقة خاصة في تسقيتو.",
+        badHint: "حبيبات سميد مفوّرة في الكسكاس مع مرقة وخضرة وحميصة."
+      },
+      {
+        id: "tlitli",
+        word: "التليتلي",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "معروف بزاف في الشرق الجزائري، ويتحضر في العزايم والجمعات الكبيرة تاع الفاميلة.",
+        goodHint: "شكله يشبه للروز بصح خدمتو ومذاقو جزائري أصيل، ويتقدم سخون.",
+        badHint: "عجائن صغار تطيب بالمرقة البيضاء ولا الحمراء والدجاج والحميصة."
+      },
+      {
+        id: "rechta",
+        word: "الرشتة",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "طبق عاصمي أصيل يزين طاولة العيد وراس العام، وريحتو تشهي من أول ما تسخن المرقة.",
+        goodHint: "خفيفة ورفيعة بزاف، وتتحط غير في النهارات الكبار والمناسبات العزيزة.",
+        badHint: "خيوط عجين رقيقة مفوّرة مع مرقة بيضاء ولفت وقرفة ودجاج."
+      },
+      {
+        id: "zviti",
+        word: "الزفيطي",
+        category: "أكلات",
+        difficulty: "hard",
+        example: "أكلة بوسعادية حارة تشفي العطشان للبنّة، وتجمع العائلة حول المهراس في سهرة ولا غدا.",
+        goodHint: "اللي ما يحملش الحار غير ما يقربش ليها، وتتكل في بلاصتها الأصلية سخونة.",
+        badHint: "خبز رقساس مهروس مع الفلفل الحار والطماطيش والثوم والكسبر."
+      },
+      {
+        id: "osban",
+        word: "العصبان",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "ما يحضرش غير في عيد الأضحى والمناسبات الكبيرة، وتشد خدمتو يد العائلة كامل.",
+        goodHint: "أكثر طبق يتقاسموه الجيران والأهل في نهارات العيد الكبير.",
+        badHint: "مصارن وكرشة محشية بالروز واللحم والكبد والتوابل."
+      },
+      {
+        id: "mesfouf",
+        word: "المسفوف",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "يتحضر في الصباح ولا في السحور تاع رمضان، وكاين اللي يحبو مالح وكاين اللي يحبو حلو.",
+        goodHint: "خفيف وسريع وما يطلبش مرقة، وبزاف يترافق مع كاس لبن بارد.",
+        badHint: "كسكس رقيق بلا مرقة مع الجلبانة ولا الزبيب والسكر والقرفة."
+      },
+      {
+        id: "tajine_zitoune",
+        word: "طاجين الزيتون",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "طبق كلاسيكي حاضر في الأعراس والعزايم، ولونو الزوين يفتح الشهية فوق الطاولة.",
+        goodHint: "قبل ما يطيب لازم يبدلو الماء باش ما تجيش المرقة مالحة بزاف.",
+        badHint: "دجاج ولا لحم طايب مع الزيتون الأخضر والزرودية والشامبينيون."
+      },
+      {
+        id: "methoum",
+        word: "المثوم",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "في رمضان وفي العرس العاصمي، يبان هو الطبق الرئيسي اللي يثقل المائدة ويحمر الوجه.",
+        goodHint: "ريحتو القوية هي اللي عطاتو اسمو، ويديرو فيه لمسة تاع القارص قبل التقديم.",
+        badHint: "كويرات لحم مفروم بالثوم والكمون مع الحميصة واللوز."
+      },
+      {
+        id: "bouzellouf",
+        word: "البوزلوف",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "من عادات عيد الكبير في الجزائر، الناس تبدا تحضرلو مع الصباح بكري ولا في الليل.",
+        goodHint: "طبق عندو عشاق كبار واللي ما يذوقوش يقولك ما يعرفش البنة الأصلية.",
+        badHint: "راس الخروف مشوط ومنقي وطايب بالكمون والدرسّة ولا مفور."
+      },
+      {
+        id: "hmiss",
+        word: "الحميص",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "سلطة ما تغيبش على طاولة رمضان ولا قدام الكسرة السخونة في الشرق الجزائري.",
+        goodHint: "تشم ريحتو من بعيد كي يتشوى فوق النار ولا الطاجين، وبزاف يزيدولوا زيت الزيتون.",
+        badHint: "فلفل حلو وحار مشوي وطماطيش وثوم وزيت الزيتون."
+      },
+      {
+        id: "chorba_frik",
+        word: "شربة فريك",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "مع أول نهار في رمضان، الدار كامل تشم ريحتها القوية قبل أذان المغرب بساعة.",
+        goodHint: "إلى ما كانتش فوق الطاولة، تحس باللي الفطور مازال ناقصتو حاجة أساسية.",
+        badHint: "شربة حمراء بالقمح الأخضر المجروش واللحم والكسبر والنعناع اليابس."
+      },
+      {
+        id: "baghrir",
+        word: "البغرير",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "يتحضر في الصباحات البادرة ولا لقهوة العشية، والناس تحسبلو النجاح بالعين قبل الذوق.",
+        goodHint: "يشرب العسل والزبدة كيما السفنجة، والسر تاعو في التخمير وسخونية المقلة.",
+        badHint: "أقراص خفيفة مثقبة بالسميد تدهن بالزبدة والعسل."
+      },
+      {
+        id: "kesra",
+        word: "الكسرة",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "الرفيقة الدائمة للشربة واللبن والحميص، وكي تخرج سخونة من الكوزينة تاكلها حافية.",
+        goodHint: "كل دار وولاية عندها طريقتها الخاصة فيها: كاين اللي تجي يابسة وكاين اللي مبسسة.",
+        badHint: "خبز تقليدي رقيق بالسميد والزيت يطيب فوق الطاجين."
+      },
+      {
+        id: "makroudh",
+        word: "المقروط",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "سلطان الحلويات في العيد والمناسبات، يتحط مع التاي ولا القهوة في كل بيت.",
+        goodHint: "يتشكل بقوالب ولا بالطبع في اليد، وكل ما شرب العسل زادت بنّتو.",
+        badHint: "حلوى بالسميد محشية بالغرس (التمر) ومقلية ولا في الكوشة ومعسلة."
+      },
+      {
+        id: "bradj",
+        word: "البراج",
+        category: "أكلات",
+        difficulty: "medium",
+        example: "أول ما يدخل فصل الربيع وتدفى الشمس، الناس في الشرق تخرجو وتدّيه للغابة في الخرجات.",
+        goodHint: "أكثر حلوى مرتبطة بنسمة الربيع وخرجات العائلات فوق الحشيش.",
+        badHint: "معينات تاع السميد والسمن محشية بالغرس وطايبة فوق الطاجين."
+      },
+      {
+        id: "zlabia",
+        word: "الزلابية",
+        category: "أكلات",
+        difficulty: "easy",
+        example: "في رمضان العشية، الطابور قدام المحل تاعها يولي طويل وتشم ريحة العسل من آخر الشارع.",
+        goodHint: "لونها يبرق وتقرمش من برا، وبزاف يشروها غير في الشهر الفضيل مع السهرة.",
+        badHint: "عجينة خفيفة مقلية على شكل دواير ولا صوابع ومغطسة في العسل."
+      },
+
+      // ==================== تقاليد إضافية من ويكيبيديا (14) ====================
+      {
+        id: "chedda",
+        word: "الشدة التلمسانية",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "لباس العروسة اللي يلمّ العائلة والتراث في تلمسان، ومصنّف في اليونسكو كتحفة جزائرية.",
+        goodHint: "يجمع بين الهيبة والفخامة، وتلبسو العروسة في يوم من أيام عرسها الكبار.",
+        badHint: "لباس تلمساني تقليدي ثقيل بالجواهر والقفطان وتاج الرأس."
+      },
+      {
+        id: "gandoura_constantine",
+        word: "القندورة القسنطينية",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "حاضرة في كل عرس قسنطيني وفي جهاز العروسة، وتعرف قيمتها من ثقلها ولمعتها.",
+        goodHint: "فخر الشرق الجزائري، تتوارثها البنات من الأمهات كقطعة ثمينة.",
+        badHint: "فستان مخمل عنابي مطروز بالمجبود والفتلة الذهبية."
+      },
+      {
+        id: "blouza_wahrania",
+        word: "البلوزة الوهرانية",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "في أعراس الغرب الجزائري، البنات كامل يتنافسو باش يبانوا بأجمل لون وتطريز فيها.",
+        goodHint: "تجمع بين الخفة والأناقة، ومعروفة بزاف في عاصمة الغرب ونواحيها.",
+        badHint: "فستان تقليدي وهراني بصدر مطرز باللؤلؤ والأحجار اللامعة."
+      },
+      {
+        id: "qachabia",
+        word: "القشابية",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "نهار البرد القارس في الجلفة والأغواط والأوراس، هي اللي تدفّي الرجال وتكمل الهيبة.",
+        goodHint: "لباس شتوي أصيل غالي الثمن إذا كان مخدوم باليد وبالمادة الحرة.",
+        badHint: "جلابية شتوية ثقيلة مخدومة بالوبر والصوف الخالص وعندها قب."
+      },
+      {
+        id: "haik",
+        word: "الحايك",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "رمز من رموز الذاكرة الجزائرية الأصيلة في القصبة والمدن القديمة، ومازال حاضر في المعارض.",
+        goodHint: "لونُه يرمز للنقاء والأصالة، وكثيراً ما يرتبط بحكايات الجدات.",
+        badHint: "لباس نسائي أبيض طويل تتغطى بيه المرأة مع العجار."
+      },
+      {
+        id: "fantasia",
+        word: "الفانتازيا",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "في الوعدات والأعراس الكبيرة والاحتفالات الوطنية، الجمهور يتجمع باش يشوف العرض المهيب.",
+        goodHint: "الصوت القوي والتنسيق في لحظة وحدة هما اللي يخلوا الناس تصيح وتصفق.",
+        badHint: "سباق فرسان بالخيل التقليدية وإطلاق البارود في وقت واحد."
+      },
+      {
+        id: "sebiba",
+        word: "السبيبة",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "احتفال سنوي كبير في قلب الصحراء الجزائرية يجمع آلاف الناس على إيقاع واحد وتصنيف عالمي.",
+        goodHint: "تعبير حي عن الصلح والسلام والتاريخ القديم في منطقة الطوارق.",
+        badHint: "عيد تراثي سنوي في جانت فيه رقص تقليدي وأزياء زاهية."
+      },
+      {
+        id: "ahellil",
+        word: "أهليل قورارة",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "في سهرات الصحراء بتيميمون وأدرار، الناس تتجمع في حلقة باش تحيي هاذ التراث العريق.",
+        goodHint: "فن جماعي يبدأ بالليل ويدخل فيه الشعر والإيقاع والروحانية العالية.",
+        badHint: "غناء شعري جماعي تقليدي من قورارة مدرج في اليونسكو."
+      },
+      {
+        id: "malouf",
+        word: "المالوف",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "موسيقى السهرات العائلية والمناسبات في قسنطينة والشرق، تعطي جو راقي وهادئ للمجلس.",
+        goodHint: "يجمع بين الرقي والقصائد القديمة، ومرتبط بزاف بمدينة الجسور المعلقة.",
+        badHint: "طرب أندلسي قسنطيني يُعزف بالعود والكمان والرباب."
+      },
+      {
+        id: "rai",
+        word: "الراي",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "خرج من غرب الجزائر ووصل للعالمية، وما يكملش عرس ولا طريق سفر طويل بلا أغنية منو.",
+        goodHint: "أكثر نمط موسيقي جزائري يعرفوه الناس كامل برا الجزائر وداخلها.",
+        badHint: "أغنية شعبية جزائرية نشأت في وهران ومدرجة في اليونسكو."
+      },
+      {
+        id: "burnous",
+        word: "البرنوس",
+        category: "تقاليد",
+        difficulty: "easy",
+        example: "يلبسو العريس نهار عرسو ولا الكبار في المناسبات الرسمية والأعياد، ويعطي وقار كبير.",
+        goodHint: "قطعة تراثية مهيبة تتوارثها الأجيال ويكثر الطلب عليها في الأفراح.",
+        badHint: "معطف رجالي طويل بلا أكمام مخدوم من الصوف أو الوبر."
+      },
+      {
+        id: "kabyle_jewelry",
+        word: "الحلي القبايلي",
+        category: "تقاليد",
+        difficulty: "medium",
+        example: "ما يكملش اللباس التقليدي في الأعراس بلا ما يبرق فوق الصدر والرأس بألوانو المميزة.",
+        goodHint: "صناعة يدوية قديمة كل رمز فيها عندو معنى وألوانو تفرّحو العين.",
+        badHint: "أكسسوارات تقليدية من الفضة والمينا المزجج بالأحمر والأصفر والأخضر."
+      },
+      {
+        id: "brass_engraving",
+        word: "النقش على النحاس",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "كي تدخل للأسواق القديمة في قسنطينة والقصبة تسمع دقّان خفيف ومنظم يخرج تحف فنية.",
+        goodHint: "حرفة صعبة تطلب صبر كبير ودقة بالملليمتر، ومسجلة كتراث إنساني.",
+        badHint: "تزيين الصواني والأباريق النحاسية بزخارف محفورة بالمنقاش."
+      },
+      {
+        id: "rahhaba",
+        word: "الرحابة",
+        category: "تقاليد",
+        difficulty: "hard",
+        example: "في أعراس الأوراس والمناسبات الكبيرة، توقف الفرقة صف واحد وتلهب الأجواء بالألحان القوية.",
+        goodHint: "فن أوراسي أصيل يخلط بين الصوت الجماعي والهيبة وفرقة متكاملة.",
+        badHint: "غناء شعبي شاوي جماعي يرافقو البندير والقصبة والبارود."
+      },
+
+      // ==================== أشياء يومية وتراثية من ويكيبيديا (12) ====================
+      {
+        id: "kaskas",
+        word: "الكسكاس",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "ما تطيبش جمعة الجزائر بلا ما يطلع منو البخار وتعمّر ريحتو الكوزينة كامل.",
+        goodHint: "عنده صاحب لا يفارقه في المطبخ، ويركب فوقه باش يكمل الخدمة.",
+        badHint: "إناء مثقوب نفوّروا فيه الكسكس والرشتة والتليتلي."
+      },
+      {
+        id: "derbouka",
+        word: "الدربوكة",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "أول ما تخرج في سهرة عائلية ولا في خرجات الشباب، الناس كامل تبدا تصفق وتغني.",
+        goodHint: "تحكم في جو القعدة بلا كهرباء ولا مكبرات صوت، وكفيها يعطيو لحن كامل.",
+        badHint: "آلة إيقاعية من الطين ولا الألمنيوم يُضرب عليها باليدين."
+      },
+      {
+        id: "bendir",
+        word: "البندير",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "حاضر في الأعراس وحفلات المديح في الأوراس والقبائل والجنوب، ويدير رنة خاصة في السهرة.",
+        goodHint: "قبل ما يخدمو بيه ساعات يسخنوه شوية باش يطلع صوتو صافي وقوي.",
+        badHint: "إطار خشبي مدور مغلف بجلد الماعز فيه ثقبة للصبع وأوتار تحتو."
+      },
+      {
+        id: "gasba",
+        word: "القصبة",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "صوتها الحنين يرافق السهرات في الأرياف والأوراس والجنوب ويحسّسك بروح التراث.",
+        goodHint: "تطلب نفس طويل ومهارة باش يخرج الصوت منها نقي وما يقطعش.",
+        badHint: "ناي طويل من قصب الغاب فيه ثقوب يُنفخ فيه من الجنب."
+      },
+      {
+        id: "imzad",
+        word: "إمزاد",
+        category: "أشياء يومية",
+        difficulty: "hard",
+        example: "في سهرات الطوارق بالصحراء، النساء يعزفوها باش تصاحب الشعر والحكايات القديمة.",
+        goodHint: "رمز للموسيقى الصحراوية الهادئة والنبيلة، ومصنفة في التراث العالمي.",
+        badHint: "آلة كمان تقليدية بوتر واحد مخدومة من القرع وجلد الحيوان."
+      },
+      {
+        id: "guembri",
+        word: "الكمبري",
+        category: "أشياء يومية",
+        difficulty: "hard",
+        example: "العمود الفقري تاع سهرات الديوان وكناوة، وصوتو الثقيل يهز المكان كامل.",
+        goodHint: "يعطي الإيقاع العميق اللي تبني عليه الفرقة كامل الأغنية.",
+        badHint: "آلة وترية تقليدية من الخشب والجلد بثلاثة أوتار طويلة."
+      },
+      {
+        id: "rababa",
+        word: "الربابة",
+        category: "أشياء يومية",
+        difficulty: "hard",
+        example: "ترافق القصائد الشعبية والحكايات القديمة في القعدات التقليدية والمناسبات.",
+        goodHint: "صوتها فيه شجن خاص كأنها تحكي معاك بلا كلام.",
+        badHint: "آلة وترية تُعزف بقوس صغير ومربوطة بالغناء الشعبي."
+      },
+      {
+        id: "bakhour",
+        word: "البخور",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "قبل ما يجيو الضياف ولا في نهار الجمعة والعيد، تدور بيه الأم في كامل الدار.",
+        goodHint: "دخانو يبدل جو البيت في دقيقة ويخلي ريحة دافية وزوينة.",
+        badHint: "جاوي ولا عود نتحرقوه فوق الجمر باش نعطروا الدار."
+      },
+      {
+        id: "pottery",
+        word: "الفخار",
+        category: "أشياء يومية",
+        difficulty: "easy",
+        example: "مشهور بزاف في منطقة القبائل والمدن العتيقة، وتلقاه يزين الدار ولا يبرد الماء في الصيف.",
+        goodHint: "صناعة من الأرض والماء والنار، وكل قطعة تحمل بصمة صانعها.",
+        badHint: "أواني طينية مزخرفة كيما القلل والقدور والصحون."
+      },
+      {
+        id: "brass_tray",
+        word: "الصينية النحاسية",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "تكون قاعدة للتاي والكيسان في القعدة التقليدية ولا معلقة في الصالون كتحفة.",
+        goodHint: "كل ما زاد عمرها وبريقها زادت قيمتها في الدار الجزائرية.",
+        badHint: "سينية مدورة من النحاس الأصفر منقوشة باليد."
+      },
+      {
+        id: "takouba",
+        word: "تاكوبا",
+        category: "أشياء يومية",
+        difficulty: "hard",
+        example: "تحفة تراثية يصنعوها حرفيو الطوارق في الجنوب، وتتحفظ كرمز للفخر والشجاعة.",
+        goodHint: "يحتاج صنعو لمهارة عالية في الحدادة وزخرفة الجلد والمعدن.",
+        badHint: "السيف الطارقي التقليدي المستقيم بمقبض مزخرف."
+      },
+      {
+        id: "tagelmust",
+        word: "تاجلموست",
+        category: "أشياء يومية",
+        difficulty: "medium",
+        example: "القطعة اللي تحمي رجال الصحراء والطوارق من الشمس الحارقة والريح والرملة.",
+        goodHint: "عنده طريقة لف خاصة تختلف من شخص لآخر وتزيد حاملو هيبة.",
+        badHint: "لثام وعمامة صحراوية طويلة غالباً باللون الأزرق النيلي ولا الأسود."
+      },
+
+      // ==================== ألعاب شعبية وتقليدية من ويكيبيديا (8) ====================
+      {
+        id: "hopscotch",
+        word: "الحجلة",
+        category: "ألعاب",
+        difficulty: "easy",
+        example: "أول ما تخرج الصغار تلعب قدام الدار بالطباشير، ترسم خطوط في الأرض وتبدأ القفز.",
+        goodHint: "تطلب توازن مليح وتركيز باش ما تدوسش على الخط وما تطيحش.",
+        badHint: "مربعات مرسومة في الأرض يقفز فوقها اللاعب برجل وحدة مع حجرة صغيرة."
+      },
+      {
+        id: "damma",
+        word: "الضامة",
+        category: "ألعاب",
+        difficulty: "easy",
+        example: "في المقاهي الشعبية ولا في قعدات الصيف تحت الشجرة، تشوف اثنين غارقين في التفكير قدامها.",
+        goodHint: "ما فيهاش حظ ولا زهر؛ اللي يحسب خطوتين لقدام هو اللي يربح.",
+        badHint: "لوحة مربعات سوداء وبيضاء وقطع مدورة تاكل بعضاها بالقفز."
+      },
+      {
+        id: "chess",
+        word: "الشطرنج",
+        category: "ألعاب",
+        difficulty: "easy",
+        example: "لعبة الهدوء والتفكير العميق في النوادي والمنازل، وكل نقلة تقدر تقلب الطاولة.",
+        goodHint: "تبان ساهلة في القواعد بصح باش تولي محترف فيها لازم سنوات.",
+        badHint: "لعبة ملوك ووزراء وجنود فوق لوحة بـ 64 مربع."
+      },
+      {
+        id: "hide_and_seek",
+        word: "الغميضة",
+        category: "ألعاب",
+        difficulty: "easy",
+        example: "أكثر لعبة فيها جري وضحك وسكات في الحومة العشية قبل ما يعيطو العائلات للعشاء.",
+        goodHint: "أهم قاعدة فيها هي تصبر وما تتكلمش وما تضحكش كي تقرب منك الخطورة.",
+        badHint: "واحد يغمض عينيه ويعدّ والباقين يتخباو حتى يلقاهم."
+      },
+      {
+        id: "tug_of_war",
+        word: "شد الحبل",
+        category: "ألعاب",
+        difficulty: "medium",
+        example: "في رحلات الكشافة ولا المخيمات الصيفية والاحتفالات الشعبية، هي أكثر لعبة تزيد الحماس.",
+        goodHint: "الفوز فيها ما يجيش بالقوة برك، لازم التنسيق والتوقيت الواحد بين الفريق.",
+        badHint: "فريقين متقابلين يجبدو حبل طويل حتى يعبر الخصم الخط."
+      },
+      {
+        id: "tiddas",
+        word: "تيداس",
+        category: "ألعاب",
+        difficulty: "hard",
+        example: "لعبة أمازيغية وقبايلية قديمة يلعبوها الكبار والصغار باش يقويو الذكاء والتخطيط.",
+        goodHint: "تتحط فيها الكمين بهدوء، والغفلة الوحدة تخسّرك قطعة غالية.",
+        badHint: "لعبة استراتيجية أمازيغية على مربعات تهدف لصفّ 3 قطع على خط واحد."
+      },
+      {
+        id: "kharbga",
+        word: "الخربقة",
+        category: "ألعاب",
+        difficulty: "hard",
+        example: "تلقى الشوابن في القرى والجنوب يرسموها في الرملة ولا الأرض ويلعبوها بحجارة صغار.",
+        goodHint: "كل ما زاد تركيزك في الحصار والمحاصرة، كل ما سيطرت على الساحة.",
+        badHint: "لعبة لوح شمال إفريقية تقليدية تُلعب بالحصى وبأسلوب التطويق."
+      },
+      {
+        id: "sig",
+        word: "السيق",
+        category: "ألعاب",
+        difficulty: "hard",
+        example: "لعبة شعبية قديمة في القعدة تاع الصحراء والريف، فيها ضحك وحماس وتحدي بين فريقين.",
+        goodHint: "تجمع بين الحظ في الرمي والذكاء في التحرك نحو الهدف.",
+        badHint: "لعبة تقليدية تُرمى فيها عيدان خشبية للتحرك على خانات في الرمل."
+      }
+    ];
+
+    const PALETTES = [
+      { id: "crimson_noir", label: "أحمر مسوّد × أسود × بنفسجي بارد", dot: "linear-gradient(135deg,#8b1228 0%,#14101a 50%,#8b7cf6 100%)" },
+      { id: "emerald", label: "الجزائر الباهية", dot: "linear-gradient(135deg,#059669,#f59e0b)" },
+      { id: "mediterranean", label: "المتوسط", dot: "linear-gradient(135deg,#0284c7,#f97316)" }
+    ];
+
+    const AVATAR_TONES = [
+      { bg: "#2e1620", fg: "#ffb4c4" },
+      { bg: "#231d3b", fg: "#c9c0ff" },
+      { bg: "#1c2233", fg: "#a8c7fa" },
+      { bg: "#32141c", fg: "#fda4af" },
+      { bg: "#261c33", fg: "#d8b4fe" },
+      { bg: "#1f1826", fg: "#c4b5fd" },
+      { bg: "#2b1623", fg: "#f9a8d4" },
+      { bg: "#191f2e", fg: "#93c5fd" },
+      { bg: "#2e1919", fg: "#fca5a5" },
+      { bg: "#221e38", fg: "#a5b4fc" }
+    ];
+
+    const DEFAULT_NAMES = [
+      "أمين", "سارة", "ياسين", "مريم", "كمال",
+      "لينا", "نبيل", "نسرين", "وليد", "إيمان"
+    ];
+
+    const SPLASH_TIPS = [
+      "كل الأبرياء يشوفوا نفس الكلمة الجزائرية… الجاسوس ما يشوفهاش!",
+      "في الدور الأول لمّح بإحساس ولا وقت برك باش ما تتحرقش الكلمة.",
+      "التصويت يصير في الصح بيناتكم، ومن بعد تكشفوا الحقيقة هنا.",
+      "تقدروا تختاروا من 4 حتى 10 لاعبين وتحطوا حتى شحال من جاسوس تحبوا!"
+    ];
+
+    const SPLASH_STATUS = [
+      "جاري تجهيز الجلسة…",
+      "جاري خلط الكلمات الجزائرية…",
+      "جاري تحضير بطاقات الأدوار…",
+      "كلش واجد، مرحباً بيكم!"
+    ];
+
+    const SMART_QUESTIONS = [
+      "وقتاش آخر مرة شفتها ولا استعملتها في حياتك؟",
+      "تصلح في الصيف أكثر ولا في الشتاء؟",
+      "لو كان تتخيلها في دار جزائرية، وين تكون بلاصتها؟",
+      "شكون في العائلة مرتبط بيها أكثر؟",
+      "تحسّها حاجة تاع نهار عادي ولا تاع مناسبة؟",
+      "لو كان نحكيو على ريحتها ولا صوتها، واش تقول؟",
+      "غالية ولا في متناول الجميع؟",
+      "تجي وحدها ولا ديما تترافق مع حاجة أخرى؟",
+      "تلقاها عند الجيران كامل ولا غير في دور معينين؟",
+      "إذا كنت مزروب، تقدر تتعامل معاها ولا تطلب وقت؟"
+    ];
+
+    const PHASE_INFO = [
+      { num: 1, short: "التسخين", title: "الدور 1: التسخين", tip: "تلميح بإحساس، وقت، أو بلاصة برك — بلا ما تذكر شكل ولا مكونات." },
+      { num: 2, short: "التقريب", title: "الدور 2: التقريب", tip: "تلميح بعادة، ريحة، أو استعمال عام باش الأبرياء يفهموا بعضاهم." },
+      { num: 3, short: "الحسم", title: "الدور 3: الحسم", tip: "تلميحات أدق شوية — هنا يبان شكون الجاسوس اللي راه غير يمشي مع الموجة." }
+    ];
+
+    const CATEGORIES = [
+      { key: "all", theme: "all", label: "الكل (متنوع)", sub: "مأكولات، تقاليد، أشياء وألعاب مع بعض", emoji: "🎲" },
+      { key: "أكلات", theme: "food", label: "أكلات", sub: "أطباق وحلويات", emoji: "🍲" },
+      { key: "تقاليد", theme: "traditions", label: "تقاليد", sub: "عادات وتراث", emoji: "✨" },
+      { key: "أشياء يومية", theme: "daily", label: "أشياء يومية", sub: "أدوات وآلات", emoji: "🏠" },
+      { key: "ألعاب", theme: "games", label: "ألعاب", sub: "ألعاب شعبية", emoji: "🎮" }
+    ];
+
+    function formatWordCount(n) {
+      if (n === 1) return "كلمة واحدة";
+      if (n === 2) return "كلمتان";
+      if (n >= 3 && n <= 10) return `${n} كلمات`;
+      return `${n} كلمة`;
+    }
+
+    const DIFFICULTIES = [
+      { key: "all", label: "متوازن", bars: 3 },
+      { key: "easy", label: "ساهلة", bars: 1 },
+      { key: "medium", label: "متوسطة", bars: 2 },
+      { key: "hard", label: "صعيبة", bars: 3 }
+    ];
+
+    const TIMER_RING_CIRC = 2 * Math.PI * 41; // r=41
+    const TIME_DIAL_CIRC = 2 * Math.PI * 33; // r=33
+
+    const TIME_PRESETS = [
+      { min: 2, label: "سريعة ومشوّقة", short: "سريع" },
+      { min: 3, label: "متوازنة وممتعة", short: "متوازن" },
+      { min: 4, label: "مريحة للنقاش", short: "مريح" },
+      { min: 5, label: "نقاش عميق وحماس", short: "طويل" }
+    ];
+
+    const state = {
+      screen: "splash", // splash | setup | handoff | play | results
+      setupPage: 1, // 1 = Players & Spies | 2 = Time & Play
+      setupPageDir: "next", // next | prev
+      showNamesEditor: false,
+      palette: "crimson_noir",
+      // Automatic 10-15s splash cylinder loader (no visible timer)
+      splashDurationMs: 13000,
+      splashProgress: 0,
+      splashStartTs: 0,
+      splashRafId: null,
+      splashExiting: false,
+      splashTipIdx: 0,
+      // Game settings
+      playerCount: 7,
+      spyCount: 2,
+      names: [...DEFAULT_NAMES],
+      scores: Array(10).fill(0),
+      category: "all",
+      difficulty: "all",
+      showCategoryToSpy: true,
+      showHintsToInnocents: true,
+      timerMinutes: 3,
+      usedWordIds: [],
+      roundNumber: 0,
+      // Current round
+      currentWord: null,
+      spyIndices: [],
+      starterIndex: 0,
+      revealIdx: 0,
+      cardRevealed: false,
+      showInnocentTips: false,
+      phase: 1,
+      questionIdx: 0,
+      timerSeconds: 180,
+      timerRunning: false,
+      timerInterval: null,
+      peekModalIdx: null,
+      peekUnlocked: false,
+      showRulesModal: false,
+      roundScored: null // null | 'innocents' | 'spy'
+    };
+
+    /* ==========================================================
+       Theme Detection & Helpers
+       ========================================================== */
+    function detectColorMode() {
+      const root = document.documentElement;
+      if (root.classList.contains("light")) return "light";
+      if (root.classList.contains("dark")) return "dark";
+      const bg = getComputedStyle(document.body).backgroundColor;
+      const m = bg && bg.match(/\d+/g);
+      if (m && m.length >= 3) {
+        const lum = 0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2];
+        if (lum > 140) return "light";
+        if (lum > 0 && lum <= 140) return "dark";
+      }
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+
+    function applyThemeAttributes() {
+      const app = document.getElementById("app");
+      if (!app) return;
+      app.setAttribute("data-palette", state.palette);
+      app.setAttribute("data-mode", detectColorMode());
+      const bg = getComputedStyle(app).getPropertyValue("--g-bg").trim();
+      if (bg) {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", bg);
+        document.documentElement.style.backgroundColor = bg;
+        if (window.AndroidBridge && typeof window.AndroidBridge.setSystemBarColor === "function") {
+          try { window.AndroidBridge.setSystemBarColor(bg, app.getAttribute("data-mode") !== "light"); } catch (_) {}
+        }
+      }
+    }
+
+    function setPalette(id) {
+      state.palette = id;
+      applyThemeAttributes();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getMaxSpies() {
+      return Math.max(1, state.playerCount - 2);
+    }
+
+    function formatSpyCount(n) {
+      if (n === 1) return "جاسوس واحد";
+      if (n === 2) return "زوج جواسيس";
+      return `${n} جواسيس`;
+    }
+
+    function formatInnocentCount(n) {
+      if (n === 1) return "بريء واحد";
+      if (n === 2) return "زوج أبرياء";
+      return `${n} أبرياء`;
+    }
+
+    function zelligeSvg(cls) {
+      return `
+        <svg class="${cls}" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2">
+            <rect x="38" y="38" width="124" height="124" rx="6" />
+            <rect x="38" y="38" width="124" height="124" rx="6" transform="rotate(45 100 100)" />
+            <circle cx="100" cy="100" r="88" stroke-dasharray="6 8" />
+            <circle cx="100" cy="100" r="52" />
+            <polygon points="100,18 118,82 182,100 118,118 100,182 82,118 18,100 82,82" stroke-width="2.2" />
+            <polygon points="100,42 114,86 158,100 114,114 100,158 86,114 42,100 86,86" fill="currentColor" fill-opacity="0.18" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================
+       Splash Automatic Cylinder Loader (11–15s, no visible timer)
+       ========================================================== */
+    function stopSplashTimer() {
+      if (state.splashRafId !== null) {
+        cancelAnimationFrame(state.splashRafId);
+        state.splashRafId = null;
+      }
+    }
+
+    // Subtle organic boot-loading curve (fast start, steady middle, smooth finish)
+    function easedBootProgress(t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      if (t < 0.25) return (t / 0.25) * 0.34;
+      if (t < 0.72) return 0.34 + ((t - 0.25) / 0.47) * 0.46;
+      const tail = (t - 0.72) / 0.28;
+      return 0.80 + (1 - Math.pow(1 - tail, 2.2)) * 0.20;
+    }
+
+    function startSplashCountdown() {
+      stopSplashTimer();
+      // Automatic feel: randomly ~11 to 15 seconds depending on the device session
+      state.splashDurationMs = 11000 + Math.floor(Math.random() * 4000);
+      state.splashProgress = 0;
+      state.splashTipIdx = 0;
+      state.splashStartTs = performance.now();
+      state.splashExiting = false;
+
+      const tick = (now) => {
+        if (state.screen !== "splash" || state.splashExiting) return;
+        const raw = Math.min(1, Math.max(0, (now - state.splashStartTs) / state.splashDurationMs));
+        state.splashProgress = easedBootProgress(raw);
+        updateSplashTick(raw);
+
+        if (raw >= 1) {
+          stopSplashTimer();
+          setTimeout(() => finishSplash(), 260);
+          return;
+        }
+        state.splashRafId = requestAnimationFrame(tick);
+      };
+
+      state.splashRafId = requestAnimationFrame(tick);
+    }
+
+    function updateSplashTick(raw) {
+      const fillEl = document.getElementById("cylinder-fill");
+      const statusEl = document.getElementById("phone-status-text");
+      const tipEl = document.getElementById("phone-tip-text");
+
+      if (fillEl) fillEl.style.width = `${(state.splashProgress * 100).toFixed(2)}%`;
+
+      const idx = Math.min(SPLASH_TIPS.length - 1, Math.floor(raw * SPLASH_TIPS.length));
+      if (statusEl) statusEl.textContent = SPLASH_STATUS[idx];
+      if (tipEl && idx !== state.splashTipIdx) {
+        state.splashTipIdx = idx;
+        tipEl.textContent = SPLASH_TIPS[idx];
+      }
+    }
+
+    function finishSplash() {
+      if (state.splashExiting) return;
+      stopSplashTimer();
+      state.splashExiting = true;
+      const el = document.querySelector(".splash-screen");
+      if (el) el.classList.add("anim-exit");
+      setTimeout(() => {
+        state.splashExiting = false;
+        state.setupPage = 1;
+        state.setupPageDir = "next";
+        state.screen = "setup";
+        render();
+      }, 280);
+    }
+
+    function replaySplash() {
+      stopTimer();
+      state.splashProgress = 0;
+      state.splashTipIdx = 0;
+      state.screen = "splash";
+      render();
+      startSplashCountdown();
+    }
+
+    /* ==========================================================
+       Round Timer Logic
+       ========================================================== */
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      state.timerRunning = false;
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        stopTimer();
+        render();
+        return;
+      }
+      if (state.timerSeconds <= 0) state.timerSeconds = state.timerMinutes * 60;
+      state.timerRunning = true;
+      state.timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerTick();
+        } else {
+          stopTimer();
+          render();
+        }
+      }, 1000);
+      render();
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function updateTimerTick() {
+      const total = state.timerMinutes * 60;
+      const frac = total > 0 ? Math.max(0, state.timerSeconds / total) : 0;
+      const offset = TIMER_RING_CIRC * (1 - frac);
+      const urgent = state.timerSeconds <= 30;
+
+      const el = document.getElementById("timer-readout");
+      if (el) {
+        el.textContent = formatTime(state.timerSeconds);
+        el.style.color = urgent ? "var(--g-danger)" : "var(--g-fg)";
+      }
+      const ring = document.getElementById("timer-ring-progress");
+      if (ring) {
+        ring.style.strokeDashoffset = String(offset);
+        ring.style.stroke = urgent ? "var(--g-danger)" : "var(--g-primary)";
+      }
+    }
+
+    /* ==========================================================
+       Game Actions
+       ========================================================== */
+    function pickNextWord() {
+      let pool = WORD_BANK.filter(w =>
+        (state.category === "all" || w.category === state.category) &&
+        (state.difficulty === "all" || w.difficulty === state.difficulty)
+      );
+      if (pool.length === 0) pool = [...WORD_BANK];
+      let fresh = pool.filter(w => !state.usedWordIds.includes(w.id));
+      if (fresh.length === 0) {
+        const ids = new Set(pool.map(w => w.id));
+        state.usedWordIds = state.usedWordIds.filter(id => !ids.has(id));
+        fresh = pool;
+      }
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+      state.usedWordIds.push(chosen.id);
+      return chosen;
+    }
+
+    function startRound() {
+      stopTimer();
+      if (state.screen === "setup") {
+        for (let i = 0; i < state.playerCount; i++) {
+          const inp = document.getElementById(`name-${i}`);
+          if (inp && inp.value.trim()) state.names[i] = inp.value.trim();
+          else if (!state.names[i] || !state.names[i].trim()) state.names[i] = DEFAULT_NAMES[i] || `لاعب ${i + 1}`;
+        }
+      }
+      state.spyCount = Math.max(1, Math.min(getMaxSpies(), state.spyCount));
+      state.roundNumber++;
+      state.currentWord = pickNextWord();
+
+      const shuffled = Array.from({ length: state.playerCount }, (_, i) => i);
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      state.spyIndices = shuffled.slice(0, state.spyCount).sort((a, b) => a - b);
+
+      state.starterIndex = Math.floor(Math.random() * state.playerCount);
+      state.revealIdx = 0;
+      state.cardRevealed = false;
+      state.showInnocentTips = false;
+      state.phase = 1;
+      state.questionIdx = Math.floor(Math.random() * SMART_QUESTIONS.length);
+      state.timerSeconds = state.timerMinutes * 60;
+      state.peekModalIdx = null;
+      state.peekUnlocked = false;
+      state.roundScored = null;
+      state.screen = "handoff";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextHandoff() {
+      state.cardRevealed = false;
+      state.showInnocentTips = false;
+      if (state.revealIdx < state.playerCount - 1) {
+        state.revealIdx++;
+      } else {
+        state.screen = "play";
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function recordWinner(winner) {
+      if (state.roundScored === winner) return;
+      const spySet = new Set(state.spyIndices);
+      if (state.roundScored === "innocents") {
+        for (let i = 0; i < state.playerCount; i++) {
+          if (!spySet.has(i)) state.scores[i] = Math.max(0, state.scores[i] - 1);
+        }
+      } else if (state.roundScored === "spy") {
+        for (const si of state.spyIndices) state.scores[si] = Math.max(0, state.scores[si] - 2);
+      }
+
+      if (winner === "innocents") {
+        for (let i = 0; i < state.playerCount; i++) {
+          if (!spySet.has(i)) state.scores[i] += 1;
+        }
+      } else if (winner === "spy") {
+        for (const si of state.spyIndices) state.scores[si] += 2;
+      }
+      state.roundScored = winner;
+      render();
+    }
+
+    function setPlayerCount(n) {
+      const clamped = Math.max(4, Math.min(10, n));
+      if (clamped === state.playerCount) return;
+      state.playerCount = clamped;
+      if (state.spyCount > getMaxSpies()) state.spyCount = getMaxSpies();
+      render();
+    }
+
+    function setSpyCount(n) {
+      const clamped = Math.max(1, Math.min(getMaxSpies(), n));
+      if (clamped === state.spyCount) return;
+      state.spyCount = clamped;
+      render();
+    }
+
+    function syncPlayerNamesFromDom() {
+      for (let i = 0; i < state.playerCount; i++) {
+        const inp = document.getElementById(`name-${i}`);
+        if (inp) {
+          const val = inp.value.trim();
+          state.names[i] = val || DEFAULT_NAMES[i] || `لاعب ${i + 1}`;
+        } else if (!state.names[i] || !state.names[i].trim()) {
+          state.names[i] = DEFAULT_NAMES[i] || `لاعب ${i + 1}`;
+        }
+      }
+    }
+
+    function goSetupPage(page) {
+      const target = page === 2 ? 2 : 1;
+      if (state.setupPage === target) return;
+      syncPlayerNamesFromDom();
+      state.setupPageDir = target > state.setupPage ? "next" : "prev";
+      state.setupPage = target;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleNamesEditor() {
+      syncPlayerNamesFromDom();
+      state.showNamesEditor = !state.showNamesEditor;
+      render();
+    }
+
+    function getBalanceBadgeInfo() {
+      const ratio = state.spyCount / state.playerCount;
+      if (ratio <= 0.17) return { label: "سهل على الأبرياء", color: "var(--g-success)", bg: "var(--g-success-soft)" };
+      if (ratio <= 0.30) return { label: "توازن مثالي", color: "var(--g-accent)", bg: "var(--g-accent-soft)" };
+      if (ratio <= 0.40) return { label: "حماس وتحدّي عالي", color: "var(--g-primary)", bg: "var(--g-primary-soft)" };
+      return { label: "صعيب بزاف على الأبرياء", color: "var(--g-danger)", bg: "var(--g-danger-soft)" };
+    }
+
+    function goSetup(page = 1) {
+      stopTimer();
+      state.setupPageDir = "prev";
+      state.setupPage = page === 2 ? 2 : 1;
+      state.screen = "setup";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetScores() {
+      state.scores = Array(10).fill(0);
+      state.roundNumber = 0;
+      state.roundScored = null;
+      render();
+    }
+
+    function closePeek() {
+      state.peekModalIdx = null;
+      state.peekUnlocked = false;
+      render();
+    }
+
+    /* ==========================================================
+       UI Badge Helpers
+       ========================================================== */
+    function badge(text, colorVar, bgVar) {
+      return `<span class="badge" style="color:${colorVar}; background:${bgVar};">${escapeHtml(text)}</span>`;
+    }
+
+    function diffBadge(diff) {
+      if (diff === "easy") return badge("ساهلة", "var(--g-success)", "var(--g-success-soft)");
+      if (diff === "hard") return badge("صعيبة", "var(--g-danger)", "var(--g-danger-soft)");
+      return badge("متوسطة", "var(--g-accent)", "var(--g-accent-soft)");
+    }
+
+    function catBadge(cat) {
+      const meta = CATEGORIES.find(c => c.key === cat);
+      const label = meta ? `${meta.emoji} ${cat}` : cat;
+      return badge(label, "var(--g-fg)", "var(--g-surface-muted)");
+    }
+
+    function swatchButtons() {
+      return PALETTES.map(p => `
+        <button
+          onclick="setPalette('${p.id}')"
+          title="${p.label}"
+          aria-label="${p.label}"
+          class="swatch ${state.palette === p.id ? "active" : ""}"
+          style="background:${p.dot};"
+        ></button>
+      `).join("");
+    }
+
+    /* ==========================================================
+       SCREEN 0: 3D SMARTPHONE WAITING SCREEN (Cylinder Loader)
+       ========================================================== */
+    function renderSplash() {
+      const pct = (state.splashProgress * 100).toFixed(2);
+      const tipIdx = state.splashTipIdx || 0;
+      const spyEmblemSvg = `
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true">
+          <path d="M12 31C12 31 19 28 32 28C45 28 52 31 52 31" stroke="#f4f1fb" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M19 29L23 15C24 12.5 26 11.5 28.5 12.5L32 14L35.5 12.5C38 11.5 40 12.5 41 15L45 29" fill="#f4f1fb" fill-opacity="0.92"/>
+          <rect x="17" y="36" width="12" height="8" rx="4" fill="#a89bff" stroke="#f4f1fb" stroke-width="2"/>
+          <rect x="35" y="36" width="12" height="8" rx="4" fill="#e12d53" stroke="#f4f1fb" stroke-width="2"/>
+          <path d="M29 40H35" stroke="#f4f1fb" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M23 50C26 52.5 38 52.5 41 50" stroke="#c8bfe3" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+
+      return `
+        <section class="splash-screen" aria-label="واجهة انتظار اللعبة">
+          <div class="splash-glow-1"></div>
+          <div class="splash-glow-2"></div>
+          ${zelligeSvg("splash-rosette")}
+
+          <div class="splash-top-bar">
+            <div class="swatches" role="group" aria-label="اختر الألوان">${swatchButtons()}</div>
+            <span class="h-pill tabular-nums">4 – 10 لاعبين</span>
+          </div>
+
+          <div class="phone-stage anim-pop">
+            <div class="phone-3d">
+              <span class="phone-btn-power"></span>
+              <span class="phone-btn-vol1"></span>
+              <span class="phone-btn-vol2"></span>
+
+              <div class="phone-screen">
+                <div class="phone-sheen"></div>
+                <div class="phone-island">
+                  <span class="phone-camera"></span>
+                </div>
+
+                <div class="phone-center">
+                  <div class="phone-emblem">${spyEmblemSvg}</div>
+                  <div>
+                    <h1 class="phone-app-title">الجاسوس الجزائري</h1>
+                    <p class="phone-app-sub">توزيع سري · ذكاء · لمة</p>
+                  </div>
+                  <div class="phone-tip-mini">
+                    <span id="phone-tip-text">${escapeHtml(SPLASH_TIPS[tipIdx])}</span>
+                  </div>
+                </div>
+
+                <div class="phone-loader-wrap">
+                  <div class="cylinder-track" role="progressbar" aria-label="جاري تحميل اللعبة">
+                    <div id="cylinder-fill" class="cylinder-fill" style="width:${pct}%;">
+                      <div class="cylinder-stripes"></div>
+                    </div>
+                  </div>
+                  <div id="phone-status-text" class="phone-status-text">${escapeHtml(SPLASH_STATUS[tipIdx])}</div>
+                  <div class="phone-home-bar"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-floor-shadow"></div>
+          </div>
+
+          <div class="splash-skip-row">
+            <button id="btn-skip-splash" class="splash-btn-primary" onclick="finishSplash()">
+              ادخل مباشرة ←
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================
+       HEADER (Inner App)
+       ========================================================== */
+    function renderHeader() {
+      return `
+        <header class="app-header">
+          ${zelligeSvg("app-header-deco")}
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">🕵️‍♂️</div>
+            <div style="min-width:0;">
+              <h1 class="brand-title">الجاسوس الجزائري</h1>
+              <p class="brand-sub">
+                ${state.roundNumber > 0 ? `الجولة ${state.roundNumber} · ` : ""}${formatSpyCount(state.spyCount)} و ${formatInnocentCount(state.playerCount - state.spyCount)}
+              </p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <div class="swatches" role="group" aria-label="اختر الألوان">${swatchButtons()}</div>
+            <div class="header-pills">
+              <button class="h-pill" onclick="state.showRulesModal=true; render();">القواعد</button>
+              <button class="h-pill" onclick="replaySplash()" title="عاود واجهة الهاتف">الواجهة</button>
+              ${state.screen !== "setup" ? `<button class="h-pill" onclick="goSetup()">الإعدادات</button>` : ""}
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    /* ==========================================================
+       SCREEN 1: TWO-PAGE INNER INTERFACE
+       Page 1: Players & Spies  |  Page 2: Time & Play
+       ========================================================== */
+    function renderSetupStepper() {
+      const p1 = state.setupPage === 1;
+      const p2 = state.setupPage === 2;
+      return `
+        <nav class="setup-stepper" aria-label="خطوات إعداد الجولة">
+          <button
+            id="tab-setup-page-1"
+            type="button"
+            class="setup-step-tab ${p1 ? "active" : "done"}"
+            aria-current="${p1 ? "step" : "false"}"
+            onclick="goSetupPage(1)"
+          >
+            <span class="step-tab-num tabular-nums">${p2 ? "✓" : "1"}</span>
+            <span class="setup-step-label">اللاعبين والجاسوس</span>
+          </button>
+          <button
+            id="tab-setup-page-2"
+            type="button"
+            class="setup-step-tab ${p2 ? "active" : ""}"
+            aria-current="${p2 ? "step" : "false"}"
+            onclick="goSetupPage(2)"
+          >
+            <span class="step-tab-num tabular-nums">2</span>
+            <span class="setup-step-label">الوقت واللعب</span>
+          </button>
+        </nav>
+      `;
+    }
+
+    function renderSetupPage1() {
+      const maxS = getMaxSpies();
+      const innocentCount = state.playerCount - state.spyCount;
+      const spyPct = Math.round((state.spyCount / state.playerCount) * 100);
+      const innocentPct = 100 - spyPct;
+      const sliderPct = ((state.playerCount - 4) / (10 - 4)) * 100;
+      const balance = getBalanceBadgeInfo();
+
+      const roleDots =
+        Array.from({ length: state.spyCount }, () => `<span class="role-dot spy" title="جاسوس"></span>`).join("") +
+        Array.from({ length: innocentCount }, () => `<span class="role-dot innocent" title="بريء"></span>`).join("");
+
+      const activeNames = Array.from({ length: state.playerCount }, (_, i) => (state.names[i] || DEFAULT_NAMES[i] || `لاعب ${i + 1}`).trim());
+      const namesPreviewText = activeNames.slice(0, 4).join("، ") + (activeNames.length > 4 ? `، +${activeNames.length - 4}` : "");
+
+      const nameFields = Array.from({ length: state.playerCount }, (_, i) => {
+        const tone = AVATAR_TONES[i % AVATAR_TONES.length];
+        return `
+          <div class="name-field">
+            <span class="name-avatar tabular-nums" style="background:${tone.bg}; color:${tone.fg};">${i + 1}</span>
+            <input
+              id="name-${i}"
+              class="name-input"
+              type="text"
+              maxlength="18"
+              value="${escapeHtml(state.names[i] || DEFAULT_NAMES[i])}"
+              oninput="state.names[${i}] = this.value"
+              placeholder="لاعب ${i + 1}"
+            />
+          </div>
+        `;
+      }).join("");
+
+      const hasScores = state.scores.slice(0, state.playerCount).some(s => s > 0);
+      const animCls = state.setupPageDir === "prev" ? "anim-page-prev" : "anim-page-next";
+
+      return `
+        <div class="${animCls}" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="page-intro">
+            <div>
+              <p class="page-kicker tabular-nums">الصفحة 1 من 2</p>
+              <h2 class="page-heading">عدد اللاعبين والجاسوس</h2>
+              <p class="page-desc">اضبط شحال راكم ووزّع الجواسيس قبل ما تدوز للوقت</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="counters-grid">
+              <!-- Player Count Stepper -->
+              <div class="stepper-tile">
+                <div class="stepper-top">
+                  <div>
+                    <div class="stepper-label">عدد اللاعبين</div>
+                    <div class="stepper-hint">من 4 حتى 10 عباد</div>
+                  </div>
+                  <span style="font-size:22px;" aria-hidden="true">👥</span>
+                </div>
+                <div class="stepper-controls">
+                  <button id="btn-players-minus" class="step-btn" onclick="setPlayerCount(${state.playerCount - 1})" ${state.playerCount <= 4 ? "disabled" : ""} aria-label="نقص لاعب">−</button>
+                  <span id="players-count-val" class="step-value tabular-nums">${state.playerCount}</span>
+                  <button id="btn-players-plus" class="step-btn" onclick="setPlayerCount(${state.playerCount + 1})" ${state.playerCount >= 10 ? "disabled" : ""} aria-label="زيد لاعب">+</button>
+                </div>
+                <div class="range-slider-wrap">
+                  <input
+                    id="slider-players"
+                    class="range-slider"
+                    type="range"
+                    min="4"
+                    max="10"
+                    value="${state.playerCount}"
+                    style="background: linear-gradient(to left, var(--g-primary) ${sliderPct}%, var(--g-surface-muted) ${sliderPct}%);"
+                    oninput="setPlayerCount(parseInt(this.value, 10))"
+                    aria-label="شريط عدد اللاعبين"
+                  />
+                </div>
+                <div class="quick-presets" role="group" aria-label="اختيار سريع لعدد اللاعبين">
+                  ${[4, 6, 8, 10].map(n => `
+                    <button
+                      type="button"
+                      class="preset-chip tabular-nums ${state.playerCount === n ? "active" : ""}"
+                      aria-label="${n} لاعبين"
+                      onclick="setPlayerCount(${n})"
+                    >${n}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Spy Count Stepper -->
+              <div class="stepper-tile">
+                <div class="stepper-top">
+                  <div>
+                    <div class="stepper-label">عدد الجواسيس</div>
+                    <div class="stepper-hint">من 1 حتى ${maxS} (زوج أبرياء على الأقل)</div>
+                  </div>
+                  <span style="font-size:22px;" aria-hidden="true">🕵️</span>
+                </div>
+                <div class="stepper-controls">
+                  <button id="btn-spies-minus" class="step-btn spy" onclick="setSpyCount(${state.spyCount - 1})" ${state.spyCount <= 1 ? "disabled" : ""} aria-label="نقص جاسوس">−</button>
+                  <span id="spies-count-val" class="step-value tabular-nums" style="color:var(--g-danger);">${state.spyCount}</span>
+                  <button id="btn-spies-plus" class="step-btn spy" onclick="setSpyCount(${state.spyCount + 1})" ${state.spyCount >= maxS ? "disabled" : ""} aria-label="زيد جاسوس">+</button>
+                </div>
+                <div style="font-size:13px; font-weight:800; text-align:center; color:var(--g-fg); padding:8px 10px; border-radius:14px; background:var(--g-surface); border:1px solid var(--g-border);">
+                  ${formatSpyCount(state.spyCount)} ضد ${formatInnocentCount(innocentCount)}
+                </div>
+                <div style="display:flex; justify-content:center;">
+                  ${badge(balance.label, balance.color, balance.bg)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Proportion Bar -->
+            <div class="balance-panel">
+              <div class="balance-head">
+                <span style="color:var(--g-danger);" class="tabular-nums">● الجواسيس: ${state.spyCount} (${spyPct}%)</span>
+                <span style="color:var(--g-success);" class="tabular-nums">● الأبرياء: ${innocentCount} (${innocentPct}%)</span>
+              </div>
+              <div class="balance-track" role="img" aria-label="نسبة الجواسيس مقارنة بالأبرياء">
+                <span class="balance-seg-spy" style="width:${spyPct}%;"></span>
+                <span class="balance-seg-innocent" style="width:${innocentPct}%;"></span>
+              </div>
+              <div class="balance-footer">
+                <div class="role-dots" aria-label="توزيع الأدوار">${roleDots}</div>
+                <span style="font-size:12px; font-weight:700; color:var(--g-muted);">تصويت في الصح بيناتكم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Player Names Card -->
+          <div class="card">
+            <button
+              id="btn-toggle-names"
+              type="button"
+              class="names-toggle-btn"
+              aria-expanded="${state.showNamesEditor ? "true" : "false"}"
+              onclick="toggleNamesEditor()"
+            >
+              <div style="min-width:0;">
+                <h3 class="card-title" style="font-size:16px;">أسماء اللاعبين (${state.playerCount})</h3>
+                <p class="names-preview">${escapeHtml(namesPreviewText)}</p>
+              </div>
+              <span class="chevron-pill">
+                <span>${state.showNamesEditor ? "خبّي" : "عدّل الأسماء"}</span>
+                <span aria-hidden="true">${state.showNamesEditor ? "▲" : "▼"}</span>
+              </span>
+            </button>
+            ${state.showNamesEditor ? `
+              <div class="divider" style="margin:14px 0;"></div>
+              <div class="names-grid anim-in">${nameFields}</div>
+            ` : ""}
+          </div>
+
+          ${hasScores ? renderScoreboardCard() : ""}
+        </div>
+      `;
+    }
+
+    function renderSetupPage2() {
+      const innocentCount = state.playerCount - state.spyCount;
+      const catCounts = {};
+      CATEGORIES.forEach(c => {
+        catCounts[c.key] = WORD_BANK.filter(w =>
+          (c.key === "all" || w.category === c.key) &&
+          (state.difficulty === "all" || w.difficulty === state.difficulty)
+        ).length;
+      });
+      const timeMeta = TIME_PRESETS.find(t => t.min === state.timerMinutes) || TIME_PRESETS[1];
+      const dialFrac = Math.min(1, state.timerMinutes / 5);
+      const dialOffset = TIME_DIAL_CIRC * (1 - dialFrac);
+      const animCls = state.setupPageDir === "prev" ? "anim-page-prev" : "anim-page-next";
+
+      return `
+        <div class="${animCls}" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="page-intro">
+            <div>
+              <p class="page-kicker tabular-nums">الصفحة 2 من 2</p>
+              <h2 class="page-heading">اختيار الوقت واللعب</h2>
+              <p class="page-desc">حدد مدة النقاش وخيارات الكلمات، ومن بعد انطلق!</p>
+            </div>
+          </div>
+
+          <!-- Compact Squad Summary Recap -->
+          <div class="squad-recap">
+            <div class="squad-recap-info">
+              <span class="squad-recap-icon" aria-hidden="true">👥</span>
+              <div class="squad-recap-text">
+                <div class="squad-recap-title tabular-nums">${state.playerCount} لاعبين جاهزين</div>
+                <div class="squad-recap-sub">${formatSpyCount(state.spyCount)} ضد ${formatInnocentCount(innocentCount)}</div>
+              </div>
+            </div>
+            <button id="btn-edit-squad" type="button" class="squad-edit-btn" onclick="goSetupPage(1)">
+              تعديل ←
+            </button>
+          </div>
+
+          <!-- Hero Time Selection Card -->
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px;">
+              <div>
+                <h3 class="card-title">وقت النقاش</h3>
+                <p class="card-sub">اختر شحال عندكم وقت قبل التصويت في الصح</p>
+              </div>
+              <span style="font-size:20px;" aria-hidden="true">⏱️</span>
+            </div>
+
+            <div class="time-hero-top">
+              <div class="time-hero-meta">
+                <p class="time-hero-big tabular-nums">${state.timerMinutes === 2 ? "دقيقتين" : `${state.timerMinutes} دقائق`}</p>
+                <p class="time-hero-pace">${timeMeta.label}</p>
+              </div>
+              <div class="time-dial-wrap" aria-hidden="true">
+                <svg class="time-dial-svg" viewBox="0 0 78 78">
+                  <circle cx="39" cy="39" r="33" fill="none" stroke="var(--g-surface-muted)" stroke-width="7" />
+                  <circle
+                    cx="39" cy="39" r="33"
+                    fill="none"
+                    stroke="var(--g-accent)"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    stroke-dasharray="${TIME_DIAL_CIRC.toFixed(2)}"
+                    stroke-dashoffset="${dialOffset.toFixed(2)}"
+                    style="transition: stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1);"
+                  />
+                </svg>
+                <span class="time-dial-readout tabular-nums">${String(state.timerMinutes).padStart(2, "0")}:00</span>
+              </div>
+            </div>
+
+            <div class="time-tiles-grid" role="group" aria-label="اختر مدة الجولة">
+              ${TIME_PRESETS.map(t => `
+                <button
+                  id="btn-time-${t.min}"
+                  type="button"
+                  class="time-tile ${state.timerMinutes === t.min ? "active" : ""}"
+                  aria-pressed="${state.timerMinutes === t.min ? "true" : "false"}"
+                  onclick="state.timerMinutes=${t.min}; render();"
+                >
+                  <span class="time-tile-val tabular-nums">${t.min} د</span>
+                  <span class="time-tile-label">${t.short}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Category, Difficulty & Round Options Card -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">نوع الكلمات</h3>
+                <p class="card-sub">${WORD_BANK.length} كلمة جزائرية بأمثلة واقعية (مُثرَاة من ويكيبيديا)</p>
+              </div>
+              <span class="wiki-pill" aria-hidden="true">✨ +50 جديدة</span>
+            </div>
+
+            <div class="cat-grid" role="group" aria-label="اختر نوع الكلمات">
+              ${CATEGORIES.map(c => {
+                const isActive = state.category === c.key;
+                if (c.key === "all") {
+                  return `
+                    <button type="button" data-cat="${c.theme}" aria-pressed="${isActive}" class="cat-tile ${isActive ? "active" : ""}" onclick="state.category='${c.key}'; render();">
+                      <span class="cat-hero-main">
+                        <span class="cat-icon-3d" aria-hidden="true"><span class="cat-emoji">${c.emoji}</span></span>
+                        <span class="cat-meta">
+                          <span class="cat-name">${c.label}</span>
+                          <span class="cat-sub">${c.sub}</span>
+                        </span>
+                      </span>
+                      <span class="cat-hero-end">
+                        <span class="cat-count tabular-nums">${formatWordCount(catCounts[c.key])}</span>
+                        <span class="cat-check" aria-hidden="true">✓</span>
+                      </span>
+                    </button>
+                  `;
+                }
+                return `
+                  <button type="button" data-cat="${c.theme}" aria-pressed="${isActive}" class="cat-tile ${isActive ? "active" : ""}" onclick="state.category='${c.key}'; render();">
+                    <span class="cat-check" aria-hidden="true">✓</span>
+                    <span class="cat-icon-3d" aria-hidden="true"><span class="cat-emoji">${c.emoji}</span></span>
+                    <span class="cat-meta">
+                      <span class="cat-name">${c.label}</span>
+                      <span class="cat-sub">${c.sub}</span>
+                    </span>
+                    <span class="cat-count tabular-nums">${formatWordCount(catCounts[c.key])}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head" style="margin-bottom:12px;">
+              <div>
+                <h3 class="card-title" style="font-size:16px;">مستوى الصعوبة</h3>
+                <p class="card-sub">باش تبقى اللعبة ممتعة وما تتحرقش في أول دور</p>
+              </div>
+            </div>
+
+            <div class="diff-grid">
+              ${DIFFICULTIES.map(d => `
+                <button type="button" class="diff-tile ${state.difficulty === d.key ? "active" : ""}" onclick="state.difficulty='${d.key}'; render();">
+                  <span class="diff-bars" aria-hidden="true">
+                    <span class="diff-bar ${d.bars >= 1 ? "on" : ""}" style="height:6px;"></span>
+                    <span class="diff-bar ${d.bars >= 2 ? "on" : ""}" style="height:9px;"></span>
+                    <span class="diff-bar ${d.bars >= 3 ? "on" : ""}" style="height:12px;"></span>
+                  </span>
+                  <span>${d.label}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="margin-bottom:12px;">
+              <h3 class="card-title" style="font-size:16px;">عفايس وخيارات الجولة</h3>
+            </div>
+
+            <div class="toggle-grid">
+              <button type="button" class="toggle-tile ${state.showCategoryToSpy ? "on" : ""}" onclick="state.showCategoryToSpy=!state.showCategoryToSpy; render();">
+                <div>
+                  <div style="font-size:14px; font-weight:800;">الجاسوس يشوف الفئة</div>
+                  <div style="font-size:12px; color:var(--g-muted);">يساعدو يلقط الجو العام</div>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"><span class="toggle-knob"></span></span>
+              </button>
+
+              <button type="button" class="toggle-tile ${state.showHintsToInnocents ? "on" : ""}" onclick="state.showHintsToInnocents=!state.showHintsToInnocents; render();">
+                <div>
+                  <div style="font-size:14px; font-weight:800;">أمثلة وتلميحات للأبرياء</div>
+                  <div style="font-size:12px; color:var(--g-muted);">تلميح ذكي vs يحرق الكلمة</div>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"><span class="toggle-knob"></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSetupBottomDock() {
+      const p1 = state.setupPage === 1;
+      const nextRoundNum = state.roundNumber > 0 ? state.roundNumber + 1 : 1;
+
+      return `
+        <div class="bottom-nav-dock" role="region" aria-label="التنقل بين صفحتي الإعداد">
+          <div class="bottom-nav-inner">
+            ${!p1 ? `
+              <button id="btn-prev-setup-page" type="button" class="dock-btn-back" onclick="goSetupPage(1)" aria-label="الرجوع إلى الصفحة الأولى">
+                <span aria-hidden="true">→</span>
+                <span>السابق</span>
+              </button>
+            ` : ""}
+
+            <div class="page-dots-indicator" aria-label="الصفحة ${state.setupPage} من 2">
+              <div class="page-dots-row">
+                <span class="nav-dot ${p1 ? "active" : ""}"></span>
+                <span class="nav-dot ${!p1 ? "active" : ""}"></span>
+              </div>
+              <span class="page-dots-text tabular-nums">${state.setupPage} / 2</span>
+            </div>
+
+            ${p1 ? `
+              <button id="btn-next-setup-page" type="button" class="dock-btn-next" onclick="goSetupPage(2)">
+                <span>الصفحة الموالية<span class="dock-label-extra">: الوقت واللعب</span></span>
+                <span aria-hidden="true">←</span>
+              </button>
+            ` : `
+              <button id="btn-start-round" type="button" class="dock-btn-next" onclick="startRound()">
+                <span>ابدا الجولة ${nextRoundNum}</span>
+                <span aria-hidden="true">←</span>
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSetup() {
+      return `
+        <section style="display:flex; flex-direction:column; gap:16px;">
+          ${renderSetupStepper()}
+          ${state.setupPage === 1 ? renderSetupPage1() : renderSetupPage2()}
+        </section>
+      `;
+    }
+
+    /* ==========================================================
+       SCREEN 2: HANDOFF / SECRET REVEAL
+       ========================================================== */
+    function renderHandoff() {
+      const name = escapeHtml(state.names[state.revealIdx]);
+      const tone = AVATAR_TONES[state.revealIdx % AVATAR_TONES.length];
+      const isSpy = state.spyIndices.includes(state.revealIdx);
+      const isLast = state.revealIdx === state.playerCount - 1;
+      const w = state.currentWord;
+
+      const dots = Array.from({ length: state.playerCount }, (_, i) => {
+        const cls = i < state.revealIdx ? "done" : i === state.revealIdx ? "current" : "";
+        return `<span class="p-dot ${cls}"></span>`;
+      }).join("");
+
+      return `
+        <section style="display:flex; flex-direction:column; gap:16px;" class="anim-in">
+          <div class="handoff-progress">
+            <span style="font-size:14px; font-weight:800; color:var(--g-muted);" class="tabular-nums">
+              اللاعب ${state.revealIdx + 1} من ${state.playerCount}
+            </span>
+            <div class="progress-dots">${dots}</div>
+          </div>
+
+          <div class="card reveal-card anim-pop">
+            ${!state.cardRevealed ? `
+              <div class="reveal-icon" style="background:${tone.bg}; color:${tone.fg};">🤫</div>
+              <div>
+                <p style="margin:0; font-size:14px; color:var(--g-muted);">عطي التليفون لـ</p>
+                <h2 style="margin:4px 0 0; font-size:32px; font-weight:900;">${name}</h2>
+                <p style="margin:8px 0 0; font-size:14px; color:var(--g-muted);">تأكد بلي حتى واحد ما راه يطل على الشاشة</p>
+              </div>
+              <button id="btn-reveal-role" class="btn-primary" onclick="state.cardRevealed=true; state.showInnocentTips=false; render();">
+                اكشف دوري
+              </button>
+            ` : isSpy ? `
+              <div class="reveal-icon" style="background:var(--g-danger-soft); color:var(--g-danger);">🕵️‍♂️</div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                ${badge(state.spyCount > 1 ? "أنت واحد من الجواسيس!" : "أنت هو الجاسوس!", "var(--g-danger)", "var(--g-danger-soft)")}
+                <h2 style="margin:2px 0 0; font-size:24px; font-weight:900;">${name}، ما تعرفش الكلمة</h2>
+                ${state.spyCount > 1 ? `<p style="margin:0; font-size:13px; font-weight:700; color:var(--g-danger);">كاين ${formatSpyCount(state.spyCount)} في الجولة (ما تعرفش شكون معاك!)</p>` : ""}
+                ${state.showCategoryToSpy ? `
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+                    ${catBadge(`الفئة: ${w.category}`)}
+                    ${diffBadge(w.difficulty)}
+                  </div>
+                ` : `<p style="margin:0; font-size:13px; color:var(--g-muted);">الوضع الصعيب: ما عندك حتى تلميح على الفئة!</p>`}
+              </div>
+
+              <div class="info-panel" style="color:var(--g-muted);">
+                <div style="font-weight:800; color:var(--g-fg); margin-bottom:6px;">خطة النجاة:</div>
+                <div>• اسمع مليح لأسئلة وتلميحات الباقين قبل ما تجاوب.</div>
+                <div>• أعطي إجابة ذكية وعامة باش ما يشكّوش فيك في التصويت.</div>
+                <div>• حاول تحزر الكلمة من كلامهم قبل نهاية الجولة!</div>
+              </div>
+
+              <button id="btn-next-player" class="btn-danger" onclick="nextHandoff()">
+                ${isLast ? "خبّي البطاقة وابدا النقاش ←" : `خبّي ودوز لـ ${escapeHtml(state.names[state.revealIdx + 1])} ←`}
+              </button>
+            ` : `
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                ${badge("بريء", "var(--g-success)", "var(--g-success-soft)")}
+                ${catBadge(w.category)}
+                ${diffBadge(w.difficulty)}
+              </div>
+
+              <div class="secret-word-box">
+                <p style="margin:0; font-size:14px; font-weight:600; color:var(--g-muted);">${name}، الكلمة السرية هي:</p>
+                <div class="secret-word">${escapeHtml(w.word)}</div>
+              </div>
+
+              ${state.showHintsToInnocents ? `
+                <div class="info-panel">
+                  <p style="margin:0;"><strong>مثال واقعي:</strong> ${escapeHtml(w.example)}</p>
+                  <button
+                    onclick="state.showInnocentTips=!state.showInnocentTips; render();"
+                    style="margin-top:10px; font-size:14px; font-weight:800; color:var(--g-primary); padding:4px 0;">
+                    ${state.showInnocentTips ? "▲ خبّي أفكار التلميحات" : "▼ ورّيني كيفاش نلمّح بلا ما نحرقها"}
+                  </button>
+                  ${state.showInnocentTips ? `
+                    <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--g-border); display:flex; flex-direction:column; gap:6px;">
+                      <p style="margin:0; color:var(--g-success);"><strong>تلميح ذكي:</strong> «${escapeHtml(w.goodHint)}»</p>
+                      <p style="margin:0; color:var(--g-danger);"><strong>رد بالك تقول:</strong> «${escapeHtml(w.badHint)}»</p>
+                    </div>
+                  ` : ""}
+                </div>
+              ` : ""}
+
+              <button id="btn-next-player" class="btn-primary" onclick="nextHandoff()">
+                ${isLast ? "خبّي البطاقة وابدا النقاش ←" : `خبّي ودوز لـ ${escapeHtml(state.names[state.revealIdx + 1])} ←`}
+              </button>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================
+       SCREEN 3: DISCUSSION & PLAY
+       ========================================================== */
+    function renderPlay() {
+      const currentPhase = PHASE_INFO[state.phase - 1];
+      const total = state.timerMinutes * 60;
+      const frac = total > 0 ? Math.max(0, state.timerSeconds / total) : 0;
+      const offset = TIMER_RING_CIRC * (1 - frac);
+      const urgent = state.timerSeconds <= 30;
+      const starter = escapeHtml(state.names[state.starterIndex]);
+      const starterTone = AVATAR_TONES[state.starterIndex % AVATAR_TONES.length];
+
+      return `
+        <section style="display:flex; flex-direction:column; gap:16px;" class="anim-in">
+          <div class="play-top-grid">
+            <!-- Starter Player -->
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="name-avatar" style="width:48px; height:48px; border-radius:16px; font-size:20px; background:${starterTone.bg}; color:${starterTone.fg};">🎙️</div>
+                <div style="min-width:0;">
+                  <div style="font-size:12px; color:var(--g-muted); font-weight:700;">يبدا أول سؤال ولا تلميح</div>
+                  <div style="font-size:22px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${starter}</div>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${badge(formatSpyCount(state.spyCount), "var(--g-danger)", "var(--g-danger-soft)")}
+                ${state.showCategoryToSpy ? catBadge(state.currentWord.category) : ""}
+                ${diffBadge(state.currentWord.difficulty)}
+              </div>
+            </div>
+
+            <!-- Timer Ring Card -->
+            <div class="card" style="display:flex; align-items:center; justify-content:center;">
+              <div class="timer-ring-box">
+                <div class="timer-ring-wrap">
+                  <svg class="timer-ring-svg" viewBox="0 0 96 96" aria-hidden="true">
+                    <circle cx="48" cy="48" r="41" fill="none" stroke="var(--g-surface-muted)" stroke-width="8" />
+                    <circle
+                      id="timer-ring-progress"
+                      cx="48" cy="48" r="41"
+                      fill="none"
+                      stroke="${urgent ? "var(--g-danger)" : "var(--g-primary)"}"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-dasharray="${TIMER_RING_CIRC.toFixed(2)}"
+                      stroke-dashoffset="${offset.toFixed(2)}"
+                      style="transition: stroke-dashoffset 450ms linear;"
+                    />
+                  </svg>
+                  <div id="timer-readout" class="tabular-nums" style="font-size:20px; font-weight:900; color:${urgent ? "var(--g-danger)" : "var(--g-fg)"};">
+                    ${formatTime(state.timerSeconds)}
+                  </div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button class="btn-primary" style="min-height:44px; padding:8px 18px; font-size:14px; border-radius:14px; box-shadow:none;" onclick="toggleTimer()">
+                    ${state.timerRunning ? "وقّف" : state.timerSeconds === 0 ? "عاود" : "بدا الوقت"}
+                  </button>
+                  <button class="btn-soft" style="min-height:40px; padding:6px 14px; font-size:13px; border-radius:14px;" onclick="stopTimer(); state.timerSeconds=state.timerMinutes*60; render();">
+                    إعادة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Phase Hinting Guide -->
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px;">
+              <h2 class="card-title" style="font-size:16px;">دليل الأدوار (باش ما تتحرقش الكلمة)</h2>
+            </div>
+            <div class="phase-grid">
+              ${PHASE_INFO.map(p => `
+                <button class="phase-tile ${state.phase === p.num ? "active" : ""}" onclick="state.phase=${p.num}; render();">
+                  <span style="font-size:12px; opacity:0.85;">الدور ${p.num}</span>
+                  <span style="font-size:14px;">${p.short}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="info-panel" style="background:var(--g-accent-soft); border-color:transparent;">
+              <strong style="color:var(--g-accent);">${currentPhase.title}:</strong> ${currentPhase.tip}
+            </div>
+          </div>
+
+          <!-- Suggested Smart Question -->
+          <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:14px;">
+            <div style="min-width:0;">
+              <div style="font-size:12px; font-weight:700; color:var(--g-muted);">سؤال ذكي تقترحو على صاحبك</div>
+              <p style="margin:6px 0 0; font-size:17px; font-weight:800; line-height:1.45;">«${escapeHtml(SMART_QUESTIONS[state.questionIdx])}»</p>
+            </div>
+            <button class="btn-soft" style="flex-shrink:0;" onclick="state.questionIdx=(state.questionIdx+1)%SMART_QUESTIONS.length; render();">
+              بدّل
+            </button>
+          </div>
+
+          <!-- Private Re-peek -->
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px;">
+              <div>
+                <h3 class="card-title" style="font-size:16px;">نسيت دورك؟</h3>
+                <p class="card-sub">كليكي على اسمك وشوف وحدك بلا ما يشوفك حتى واحد</p>
+              </div>
+            </div>
+            <div class="peek-chips">
+              ${Array.from({ length: state.playerCount }, (_, i) => {
+                const tone = AVATAR_TONES[i % AVATAR_TONES.length];
+                return `
+                  <button class="peek-chip" onclick="state.peekModalIdx=${i}; state.peekUnlocked=false; render();">
+                    <span class="name-avatar tabular-nums" style="width:28px; height:28px; border-radius:10px; font-size:12px; background:${tone.bg}; color:${tone.fg};">${i + 1}</span>
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(state.names[i])}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Real-life Vote + Direct Reveal -->
+          <div class="card" style="text-align:center; background:var(--g-surface-soft);">
+            <p style="margin:0 0 14px; font-size:14px; color:var(--g-muted); line-height:1.6;">
+              كي تكملوا النقاش و<strong style="color:var(--g-fg);">تصوّتوا في الصح بيناتكم</strong>، اضغطوا هنا باش تتأكدوا شكون ${state.spyCount > 1 ? "هما الجواسيس" : "هو الجاسوس"} وشنو كانت الكلمة.
+            </p>
+            <button id="btn-reveal-results" class="btn-primary" onclick="stopTimer(); state.screen='results'; render(); window.scrollTo({top:0,behavior:'smooth'});">
+              ${state.spyCount > 1 ? "اكشف الجواسيس والكلمة ←" : "اكشف الجاسوس والكلمة ←"}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ==========================================================
+       SCREEN 4: RESULTS & SCOREBOARD
+       ========================================================== */
+    function renderResults() {
+      const spyNames = state.spyIndices.map(i => escapeHtml(state.names[i]));
+      const multi = spyNames.length > 1;
+      const w = state.currentWord;
+
+      return `
+        <section style="display:flex; flex-direction:column; gap:16px;" class="anim-in">
+          <div class="spy-reveal-hero anim-pop">
+            <div style="font-size:44px; line-height:1;" aria-hidden="true">🕵️‍♂️</div>
+            <p style="margin:10px 0 0; font-size:14px; font-weight:700; color:var(--g-danger);">
+              ${multi ? "الجواسيس في هاد الجولة كانوا:" : "الجاسوس في هاد الجولة كان:"}
+            </p>
+            <div class="spy-chips">
+              ${spyNames.map(n => `<span class="spy-name-pill">${n}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px; flex-wrap:wrap;">
+              <span style="font-size:13px; font-weight:700; color:var(--g-muted);">الكلمة السرية كانت:</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">${catBadge(w.category)} ${diffBadge(w.difficulty)}</div>
+            </div>
+            <div style="font-size:34px; font-weight:900; margin-bottom:14px;">${escapeHtml(w.word)}</div>
+            <div class="info-panel" style="display:flex; flex-direction:column; gap:8px;">
+              <p style="margin:0;"><strong>مثال واقعي:</strong> ${escapeHtml(w.example)}</p>
+              <p style="margin:0; color:var(--g-success);"><strong>أحسن تلميح ذكي:</strong> «${escapeHtml(w.goodHint)}»</p>
+              <p style="margin:0; color:var(--g-danger);"><strong>تلميح يحرقها:</strong> «${escapeHtml(w.badHint)}»</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="text-align:center; font-size:14px; font-weight:700; color:var(--g-muted); margin-bottom:12px;">
+              شكون ربح الجولة في الصح؟ (اختياري لتسجيل النقاط)
+            </div>
+            <div class="winner-grid">
+              <button
+                class="winner-btn"
+                onclick="recordWinner('innocents')"
+                style="${state.roundScored === "innocents"
+                  ? "background:var(--g-success); color:#ffffff; box-shadow:0 8px 20px -8px var(--g-success);"
+                  : "background:var(--g-success-soft); color:var(--g-success);"}">
+                ${state.roundScored === "innocents" ? "✓ " : ""}الأبرياء (+1 لكل واحد)
+              </button>
+              <button
+                class="winner-btn"
+                onclick="recordWinner('spy')"
+                style="${state.roundScored === "spy"
+                  ? "background:var(--g-danger); color:#ffffff; box-shadow:0 8px 20px -8px var(--g-danger);"
+                  : "background:var(--g-danger-soft); color:var(--g-danger);"}">
+                ${state.roundScored === "spy" ? "✓ " : ""}${multi ? "الجواسيس (+2 لكل واحد)" : "الجاسوس (+2)"}
+              </button>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn-primary" onclick="startRound()">جولة جديدة ←</button>
+            <button class="btn-soft" onclick="goSetup()">تعديل الإعدادات</button>
+          </div>
+
+          ${state.scores.slice(0, state.playerCount).some(s => s > 0) ? renderScoreboardCard() : ""}
+        </section>
+      `;
+    }
+
+    function renderScoreboardCard() {
+      const spySet = new Set(state.spyIndices);
+      const medals = ["🥇", "🥈", "🥉"];
+      const rows = Array.from({ length: state.playerCount }, (_, i) => ({
+        name: state.names[i],
+        score: state.scores[i] || 0,
+        origIdx: i,
+        isSpy: state.screen === "results" && spySet.has(i)
+      })).sort((a, b) => b.score - a.score);
+
+      return `
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">الترتيب العام</h3>
+            <button onclick="resetScores()" style="font-size:13px; font-weight:700; color:var(--g-muted);">تصفير النقاط</button>
+          </div>
+          <div class="score-list">
+            ${rows.map((r, rank) => {
+              const tone = AVATAR_TONES[r.origIdx % AVATAR_TONES.length];
+              return `
+                <div class="score-row">
+                  <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span style="width:24px; text-align:center; font-size:15px; font-weight:800;" class="tabular-nums">${medals[rank] || `${rank + 1}.`}</span>
+                    <span class="name-avatar" style="width:32px; height:32px; border-radius:11px; font-size:13px; background:${tone.bg}; color:${tone.fg};">${escapeHtml((r.name || "؟").charAt(0))}</span>
+                    <span style="font-size:15px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.name)}</span>
+                    ${r.isSpy ? badge("جاسوس", "var(--g-danger)", "var(--g-danger-soft)") : ""}
+                  </div>
+                  <span style="font-size:16px; font-weight:900;" class="tabular-nums">${r.score} ن</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================
+       MODALS (Private Peek & Game Rules)
+       ========================================================== */
+    function renderModals() {
+      if (state.peekModalIdx !== null) {
+        const pn = escapeHtml(state.names[state.peekModalIdx]);
+        const pSpy = state.spyIndices.includes(state.peekModalIdx);
+        return `
+          <div class="modal-backdrop" onclick="closePeek()">
+            <div class="modal-card anim-pop" onclick="event.stopPropagation()">
+              ${!state.peekUnlocked ? `
+                <div style="font-size:36px;">🔒</div>
+                <h3 style="margin:0; font-size:20px; font-weight:900;">متأكد أنت ${pn}؟</h3>
+                <p style="margin:0; font-size:14px; color:var(--g-muted);">خبّي الشاشة على الباقين قبل ما تكشف</p>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn-primary" style="flex:1; min-height:48px; font-size:15px; box-shadow:none;" onclick="state.peekUnlocked=true; render();">ورّيني دوري</button>
+                  <button class="btn-soft" style="min-height:48px;" onclick="closePeek()">إلغاء</button>
+                </div>
+              ` : pSpy ? `
+                <div style="margin:0 auto;">${badge(state.spyCount > 1 ? "أنت واحد من الجواسيس" : "أنت الجاسوس", "var(--g-danger)", "var(--g-danger-soft)")}</div>
+                <p style="margin:0; font-size:14px; color:var(--g-muted);">${state.showCategoryToSpy ? `الفئة: ${escapeHtml(state.currentWord.category)}` : "ما عندكش الفئة في هاد الوضع."}</p>
+                <button class="btn-danger" style="min-height:48px; font-size:15px; box-shadow:none;" onclick="closePeek()">فهمت، خبّي</button>
+              ` : `
+                <div style="margin:0 auto;">${badge("بريء", "var(--g-success)", "var(--g-success-soft)")}</div>
+                <div style="font-size:30px; font-weight:900;">${escapeHtml(state.currentWord.word)}</div>
+                <p style="margin:0; font-size:14px; color:var(--g-muted); line-height:1.6;">${escapeHtml(state.currentWord.example)}</p>
+                <button class="btn-primary" style="min-height:48px; font-size:15px; box-shadow:none;" onclick="closePeek()">فهمت، خبّي</button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.showRulesModal) {
+        return `
+          <div class="modal-backdrop" onclick="state.showRulesModal=false; render();">
+            <div class="modal-card anim-pop" style="text-align:right;" onclick="event.stopPropagation()">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-size:19px; font-weight:900;">كيفاش نلعبوا؟</h3>
+                <button onclick="state.showRulesModal=false; render();" style="font-size:20px; font-weight:800; color:var(--g-muted); padding:2px 8px;">×</button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; line-height:1.65; color:var(--g-fg);">
+                <div class="info-panel" style="padding:12px 14px;"><strong>1. التوزيع السري:</strong> الأبرياء يشوفوا نفس الكلمة الجزائرية، والجاسوس (أو الجواسيس) ما يشوفهاش.</div>
+                <div class="info-panel" style="padding:12px 14px;"><strong>2. التلميح الذكي:</strong> اوصفوا الكلمة بإحساس ولا وقت ولا بلاصة في الدور الأول باش يفهموكم الأبرياء وما تحرقوهاش للجاسوس.</div>
+                <div class="info-panel" style="padding:12px 14px;"><strong>3. التصويت في الصح:</strong> كي يكمل النقاش، صوّتوا وجهاً لوجه ومن بعد اضغطوا «اكشف» باش تتأكدوا!</div>
+              </div>
+              <button class="btn-primary" style="min-height:48px; font-size:15px; box-shadow:none;" onclick="state.showRulesModal=false; render();">مريڤل، فهمت!</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    /* ==========================================================
+       Main Render
+       ========================================================== */
+    function render() {
+      applyThemeAttributes();
+      const app = document.getElementById("app");
+      if (state.screen === "splash") {
+        app.innerHTML = renderSplash();
+        return;
+      }
+
+      const isSetup = state.screen === "setup";
+      let body = "";
+      if (isSetup) body = renderSetup();
+      else if (state.screen === "handoff") body = renderHandoff();
+      else if (state.screen === "play") body = renderPlay();
+      else if (state.screen === "results") body = renderResults();
+
+      const dock = isSetup ? renderSetupBottomDock() : "";
+      app.innerHTML = `<div class="shell${isSetup ? " has-bottom-dock" : ""}">${renderHeader()}${body}</div>${dock}${renderModals()}`;
+    }
+
+    window.addEventListener("themechange", () => applyThemeAttributes());
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyThemeAttributes());
+    }
+
+    // Hardware back-button integration for Android wrapper
+    window.__appHandleBack = function () {
+      if (state.peekModalIdx !== null) {
+        closePeek();
+        return true;
+      }
+      if (state.showRulesModal) {
+        state.showRulesModal = false;
+        render();
+        return true;
+      }
+      if (state.screen === "setup" && state.setupPage === 2) {
+        goSetupPage(1);
+        return true;
+      }
+      return false;
+    };
+
+    // Offline Service Worker registration (http/https only)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render();
+    startSplashCountdown();
+  </script>
+</body>
+</html>

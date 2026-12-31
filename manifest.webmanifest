@@ -1,0 +1,36 @@
+{
+  "name": "الجاسوس الجزائري — لعبة اللمة والذكاء",
+  "short_name": "الجاسوس الجزائري",
+  "description": "لعبة الجاسوس بالدارجة الجزائرية من 4 حتى 10 لاعبين مع اختيار عدد الجواسيس، 80 كلمة متنوعة ومؤقت نقاش ذكي.",
+  "lang": "ar-DZ",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait",
+  "background_color": "#07060a",
+  "theme_color": "#07060a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
